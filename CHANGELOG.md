@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Upd:</kbd> offer “Try to merge” when GitHub reports an unexplained branch protection block. <!-- client -->
 - <kbd>Fix:</kbd> deleting a GitHub comment that replied to several discussions now removes it from all of them, not just one. <!-- server -->
 
 <sub>2026 - 11</sub>
