@@ -102,6 +102,10 @@ If Reviewable can't match a reply to a specific discussion, it will post it on t
 :::
 
 ::: warning
+Editing a reply on GitHub after posting it isn't fully supported.  Reviewable picks up changes to the text of your replies, but if an edit removes your reply to a discussion entirely, the old reply stays in that discussion.  To correct or retract something, post a new reply instead.
+:::
+
+::: warning
 Top-level comments sent immediately using the <i class="send icon"/>&nbsp;button do not contain comment links matching them to their corresponding thread, and thus will always post on the main top-level discussion.  This makes it easier for bots to parse these ad-hoc comments.
 :::
 
