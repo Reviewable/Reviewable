@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Upd:</kbd> add a sidebar Next button to advance diffs and visit the first changed file, and hide mini Next buttons when unavailable. <!-- client -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Adm:</kbd> stop retrying ref pinning for revision commits whose objects were garbage collected. <!-- server 5020 -->
