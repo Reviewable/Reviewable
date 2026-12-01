@@ -1,11 +1,8 @@
-<sub>Upcoming</sub>
-
-- <kbd>Adm:</kbd> stop retrying ref pinning for revision commits whose objects were garbage collected. <!-- server -->
-- <kbd>Adm:</kbd> Reduce GitHub response sizes for server-side listings. <!-- server -->
-- <kbd>Fix:</kbd> deleting a GitHub comment that replied to several discussions now removes it from all of them, not just one. <!-- server -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Adm:</kbd> stop retrying ref pinning for revision commits whose objects were garbage collected. <!-- server 5020 -->
+- <kbd>Adm:</kbd> Reduce GitHub response sizes for server-side listings. <!-- server 5020 -->
+- <kbd>Fix:</kbd> deleting a GitHub comment that replied to several discussions now removes it from all of them, not just one. <!-- server 5020 -->
 - <kbd>Fix:</kbd> load reviews whose earlier revisions' files are gone from GitHub. <!-- client 7955 -->
 - <kbd>Upd:</kbd> offer “Try to merge” when GitHub reports an unexplained branch protection block. <!-- client 7955 -->
 
