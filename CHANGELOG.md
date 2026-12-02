@@ -1,12 +1,9 @@
-<sub>Upcoming</sub>
-
-- <kbd>Upd:</kbd> move file state chips next to review buttons and summarize filtered files. <!-- client -->
-- <kbd>Fix:</kbd> clear the green draft color from file review chips after publishing. <!-- client -->
-- <kbd>Fix:</kbd> align the merge button text and use a single space before “when ready”. <!-- client -->
-- <kbd>Upd:</kbd> add a sidebar Next button to advance diffs and visit the first changed file, and hide mini Next buttons when unavailable. <!-- client -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Upd:</kbd> move file state chips next to review buttons and summarize filtered files. <!-- client 7956 -->
+- <kbd>Fix:</kbd> clear the green draft color from file review chips after publishing. <!-- client 7956 -->
+- <kbd>Fix:</kbd> align the merge button text and use a single space before “when ready”. <!-- client 7956 -->
+- <kbd>Upd:</kbd> add a sidebar Next button to advance diffs and visit the first changed file, and hide mini Next buttons when unavailable. <!-- client 7956 -->
 - <kbd>Adm:</kbd> stop retrying ref pinning for revision commits whose objects were garbage collected. <!-- server 5020 -->
 - <kbd>Adm:</kbd> Reduce GitHub response sizes for server-side listings. <!-- server 5020 -->
 - <kbd>Fix:</kbd> deleting a GitHub comment that replied to several discussions now removes it from all of them, not just one. <!-- server 5020 -->
