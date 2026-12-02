@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Upd:</kbd> move file state chips next to review buttons and summarize filtered files. <!-- client -->
 - <kbd>Fix:</kbd> clear the green draft color from file review chips after publishing. <!-- client -->
 - <kbd>Fix:</kbd> align the merge button text and use a single space before “when ready”. <!-- client -->
 - <kbd>Upd:</kbd> add a sidebar Next button to advance diffs and visit the first changed file, and hide mini Next buttons when unavailable. <!-- client -->
