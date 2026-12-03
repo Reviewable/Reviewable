@@ -1,10 +1,7 @@
-<sub>Upcoming</sub>
-
-- <kbd>Fix:</kbd> prevent a dashboard error when signing out with active agents. <!-- client -->
-- <kbd>Fix:</kbd> stabilize File Matrix directory labels and agent tags on toggle. <!-- client -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> prevent a dashboard error when signing out with active agents. <!-- client 7957 -->
+- <kbd>Fix:</kbd> stabilize File Matrix directory labels and agent tags on toggle. <!-- client 7957 -->
 - <kbd>Upd:</kbd> move file state chips next to review buttons and summarize filtered files. <!-- client 7956 -->
 - <kbd>Fix:</kbd> clear the green draft color from file review chips after publishing. <!-- client 7956 -->
 - <kbd>Fix:</kbd> align the merge button text and use a single space before “when ready”. <!-- client 7956 -->
