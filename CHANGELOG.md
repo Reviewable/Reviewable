@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Fix:</kbd> stabilize File Matrix directory labels and agent tags on toggle. <!-- client -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Upd:</kbd> move file state chips next to review buttons and summarize filtered files. <!-- client 7956 -->
