@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Adm:</kbd> reduce the data sent to connected clients when review completion changes. <!-- server -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Fix:</kbd> prevent a dashboard error when signing out with active agents. <!-- client 7957 -->
