@@ -1,5 +1,7 @@
 <sub>2026 - 12</sub>
 
+<sub>**Enterprise release 5020.7957** (min 4882.7806 GHE ^2.19 || ^3) 2026-12-06 <!-- enterprise 5020.7957 --></sub>
+
 - <kbd>Adm:</kbd> reduce the data sent to connected clients when review completion changes. <!-- server 5021 -->
 - <kbd>Fix:</kbd> prevent a dashboard error when signing out with active agents. <!-- client 7957 -->
 - <kbd>Fix:</kbd> stabilize File Matrix directory labels and agent tags on toggle. <!-- client 7957 -->
