@@ -35,12 +35,25 @@ word boundaries and slashes. Use quotes for a contiguous phrase, or use
 | `path:text` | Paths containing the text |
 | `group:text` | Group names containing the text |
 | `needs:me` | Files that need your review |
+| `designated:<subject>[/scope]` | Files designated directly for `me`, a username, a short team slug, or `anyone` |
+| `for:<subject>[/scope]` | Files the subject is eligible to review through a direct designation, team membership, or `anyone` |
 | `reviewed` | Files sufficiently reviewed at the latest revision using published marks |
 | `diffed` | Files currently shown as panels in the review flow, with non-italic names in the matrix |
 | `virtual` | Virtual files, such as Commits |
 | `draft` | Files with your pending review marks |
 
 For example, enter `+path:src/parser/` and use the header's mark-all button to review that directory. Use `+diffed` to work with the files currently shown in the flow, or `+needs:me -virtual` to find non-virtual files that need your review. Use separate negative terms such as `-group:Tests -group:Docs` to exclude files matching either group name.
+
+Use `+for:me` to find files you are designated to review, including files you have already
+reviewed. Use `+designated:me` to find files that name you directly. Bare names can match both a
+username and a short team slug in the repository's organization. Use `+for:me/"code owners"` to
+match a designation in the **code owners** scope. The first slash begins the scope, and scopes
+match by their full name. Quote scopes containing spaces.
+
+`+designated:anyone` matches explicit and implicit **anyone** designations. These belong to the
+unnamed scope. For an author, `+for` matches a team membership or **anyone** only when the
+designation allows author reviews. An explicit username designation always includes that user.
+See [designated reviewers](admincenter.md#designated-reviewers).
 
 The file count, group summaries, and statistics reflect the matching files. While filtered, counts include the unfiltered total, such as **2/4 files**. Group counts use that group's total. Header revision selection, marking all files or a group reviewed, and opening files in tabs or your editor apply only to matching files, including matches inside collapsed groups. Undo reverses the original mark-all operation even if those files have since disappeared from the filter. Filtering leaves the review flow and saved group expansion state unchanged.
 
@@ -206,6 +219,11 @@ At the top of the panel you'll find an informational description of your current
 The large purple **Show Diffs to Review** button (exact wording varies) will set the diff bounds on all the files to the next range that Reviewable thinks you need to examine. By default, when you first load the review page, this button has in essence already been clicked for you — that is, the initial diffs will be what Reviewable thinks you should be looking at, not necessarily the ones that you were looking at on your last visit.  <more>If you're a reviewer in a **combined commits** style review (commits panel > revision mapping > "combine commits for review"), this will be the range between the last reviewed revision (for each file) and the latest revision. If you're using **review each commit** style, this will be the range between the last fully reviewed commit and the next one. If you're the **PR author**, this will be the range between the last self-reviewed revision and the latest revision, or the provisional revisions, or diffs that best showcase any unresolved discussions, depending on the situation.</more>
 
 For optional self-review, a file is skipped when the [self-review policy](#mark-reviewed) already covers all subsequent changes. If non-base changes still need self-review, the diff starts at your actual last self-review mark, including any intervening base changes.
+
+Authors can review designated files and self-review other files in the same review. In
+**review each commit** style, Automatic picks the earliest commit with outstanding designated
+work first. All applicable files use that commit's bounds. After the designated work is covered,
+Automatic offers the earliest commit with remaining self-review changes.
 
 Next to the button is a **file selection** dropdown with three **review overlap strategy** options. This setting changes which file diffs are suggested for the user to review when there are multiple participating reviewers. Changing this option in any review will implicitly set the default for any future reviews.
 
