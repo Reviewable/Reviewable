@@ -222,7 +222,7 @@ For optional self-review, a file is skipped when the [self-review policy](#mark-
 
 Authors can review designated files and self-review other files in the same review. In
 **review each commit** style, Automatic picks the earliest commit with outstanding designated
-work first. All applicable files use that commit's bounds. After the designated work is covered,
+work first. All applicable diffs end at that commit. After the designated work is covered,
 Automatic offers the earliest commit with remaining self-review changes.
 
 Next to the button is a **file selection** dropdown with three **review overlap strategy** options. This setting changes which file diffs are suggested for the user to review when there are multiple participating reviewers. Changing this option in any review will implicitly set the default for any future reviews.
