@@ -425,7 +425,7 @@ If your stacking tool needs something this setting can't express, please [get in
 
 *This setting can only be changed using a `settings.yaml` file.*
 
-Bots often post top-level comments on pull requests, such as summaries, coverage reports or checklists, which end up in the review's main discussion.  You can have Reviewable move matching comments into discussions of their own instead, where people can reply to them, track their dispositions and resolve them like any other discussion.
+You can have Reviewable move matching top-level comments into discussions of their own, where people can reply to them, track their dispositions and resolve them like any other discussion.  That way, bots' summaries, coverage reports and checklists don't clog up the review's main discussion.
 
 ```yaml
 promote-comments:
@@ -443,18 +443,28 @@ promote-comments:
 ```
 
 - `author` is the GitHub username of the comments' author, compared case-insensitively.  A name given with the `[bot]` suffix of GitHub apps only matches that app, while one given without it also matches the app of the same name, so `cursor` matches `cursor[bot]` too.
-- `match` is a pattern the comment's text has to contain, of up to 500 characters.  It's matched against the comment's raw Markdown, so it can match markers that bots hide in HTML comments, and ignores case.  `*` matches any run of characters, including none and across lines, `?` matches any single character, and `[...]` matches any one of the characters in the brackets.  The pattern doesn't need to match the whole text, so `Reviewed by Cursor` matches a comment with that phrase anywhere in it.
-- `disposition` is the author's disposition in the discussion.  The default, `informing`, lets the discussion resolve without anyone having to act on it, though anyone can escalate it by replying with **Blocking**.  It applies only when the author first joins a discussion, so changing it doesn't affect existing discussions.
-- `combine` puts all the comments a rule promotes on a pull request into one discussion, so that a bot posting a new comment on every push doesn't start a new discussion each time.  Each new comment makes the discussion unread again.  Set it to `false` to give each comment a discussion of its own.
-- `key` names the combined discussion.  Rules with the same `key` put their comments into the same discussion, and a rule keeps its discussion when you change its `author` or `match`, say when the bot changes its output.  It's ignored when `combine` is `false`.
+- `match` is a pattern of up to 500 characters that the comment's text has to contain.  It's matched against the comment's raw Markdown, so it can match markers that bots hide in HTML.  Matching ignores case, and the pattern can use these wildcards:
+  - `*` matches any run of characters, including none, even across lines.
+  - `?` matches any single character.
+  - `[...]` matches any one of the characters in the brackets.
 
-Only top-level comments are promoted, not the bodies of GitHub reviews, and Reviewable tries the rules in order, so the first one that matches a comment applies.  A repository can have up to 20 rules.
+  The pattern doesn't need to match the whole text, so `Reviewed by Cursor` matches a comment with that phrase anywhere in it.
+- `disposition` is the author's disposition in the discussion.  The default, `informing`, lets the discussion resolve without anyone having to act on it, though anyone can escalate it by replying with **Blocking**.  Reviewable sets the disposition when the author's first promoted comment lands in the discussion.  Later comments combined into the same discussion don't reset it, and changing `disposition` doesn't affect discussions that already exist.
 
-A promoted comment moves to its discussion whole, and stays there even if you later change or remove the rule, or the comment is edited on GitHub, in which case it's updated in place.  Unlike other top-level comments, a promoted comment isn't split up when it quotes Reviewable discussions, so any replies to them in it stay part of it.  Rules apply to new comments as they're posted, and to existing comments the next time the pull request's comments are synced as a whole, at the latest when somebody opens its review.
+  ::: warning
+  With `blocking`, resolving the discussion usually requires [dismissing](discussions.md#dismissing-users) the bot, which takes the permission level set in [discussion dismissal authority](#discussion-participant-dismissers) (write permissions by default).
+  :::
 
-::: warning
-With `disposition: blocking`, resolving a promoted discussion will usually require [dismissing](discussions.md#dismissing-users) the bot, which depending on your [discussion dismissal authority](#discussion-participant-dismissers) setting may take permissions few people have.
-:::
+- `combine` puts all the comments a rule promotes on a pull request into one discussion so that a bot posting a new comment on every push doesn't start a new discussion each time.  Each new comment makes the discussion unread again.  Set it to `false` to give each comment a discussion of its own.
+- `key` names the combined discussion.  Rules with the same `key` put their comments into the same discussion, and a rule keeps its discussion when you change its `author` or `match`, for example, when the bot changes its output.  It's ignored when `combine` is `false`.
+
+Only top-level comments are promoted, not the bodies of GitHub reviews.  Reviewable tries the rules in order and applies the first one that matches a comment.  A repository can have up to 20 rules.
+
+A promoted comment stays in its discussion even if you later change or remove the rule.  If the comment is edited on GitHub, Reviewable updates it in place.
+
+Reviewable usually splits a top-level comment that quotes Reviewable discussions and posts each reply in the discussion it quotes.  A promoted comment is never split, so the whole comment stays in its own discussion.
+
+Rules apply to new comments as they're posted.  Existing comments are promoted the next time Reviewable syncs all of the pull request's comments, at the latest when somebody opens its review.
 
 #### Review status in GitHub PR
 
