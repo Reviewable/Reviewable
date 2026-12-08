@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> measure the Firebase cache eviction policy in shadow mode. <!-- server -->
 - <kbd>Adm:</kbd> use a separate list of review keys for the monthly database sweep. <!-- server -->
 - <kbd>Fix:</kbd> fix regex pattern for agent identity tags. <!-- client -->
 - <kbd>Fix:</kbd> show the error when attempting to load a broken review in the completion condition playground. <!-- server -->
