@@ -36,7 +36,7 @@ word boundaries and slashes. Use quotes for a contiguous phrase, or use
 | `group:text` | Group names containing the text |
 | `needs:me` | Files that need your review |
 | `designated:<subject>[/scope]` | Files designated directly for `me`, a username, a short team slug, or `anyone` |
-| `for:<subject>[/scope]` | Files the subject is eligible to review through a direct designation, team membership, or `anyone` |
+| `for:<subject>[/scope]` | Direct designations for the subject, plus team and `anyone` designations a user can fulfill |
 | `reviewed` | Files sufficiently reviewed at the latest revision using published marks |
 | `diffed` | Files currently shown as panels in the review flow, with non-italic names in the matrix |
 | `virtual` | Virtual files, such as Commits |
@@ -48,12 +48,8 @@ Use `+for:me` to find files you are designated to review, including files you ha
 reviewed. Use `+designated:me` to find files that name you directly. Bare names can match both a
 username and a short team slug in the repository's organization. Use `+for:me/"code owners"` to
 match a designation in the **code owners** scope. The first slash begins the scope, and scopes
-match by their full name. Quote scopes containing spaces.
-
-`+designated:anyone` matches explicit and implicit **anyone** designations. These belong to the
-unnamed scope. For an author, `+for` matches a team membership or **anyone** only when the
-designation allows author reviews. An explicit username designation always includes that user.
-See [designated reviewers](admincenter.md#designated-reviewers).
+match by their full name. Quote scopes containing spaces. See
+[designated reviewers](admincenter.md#designated-reviewers).
 
 The file count, group summaries, and statistics reflect the matching files. While filtered, counts include the unfiltered total, such as **2/4 files**. Group counts use that group's total. Header revision selection, marking all files or a group reviewed, and opening files in tabs or your editor apply only to matching files, including matches inside collapsed groups. Undo reverses the original mark-all operation even if those files have since disappeared from the filter. Filtering leaves the review flow and saved group expansion state unchanged.
 
