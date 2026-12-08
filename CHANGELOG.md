@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> use a separate list of review keys for the monthly database sweep. <!-- server -->
 - <kbd>Fix:</kbd> fix regex pattern for agent identity tags. <!-- client -->
 - <kbd>Fix:</kbd> show the error when attempting to load a broken review in the completion condition playground. <!-- server -->
 - <kbd>Adm:</kbd> repair an interrupted status update when its delivery is replayed. <!-- server -->
