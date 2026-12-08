@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> fix regex pattern for agent identity tags. <!-- client -->
 - <kbd>Fix:</kbd> show the error when attempting to load a broken review in the completion condition playground. <!-- server -->
 - <kbd>Adm:</kbd> repair an interrupted status update when its delivery is replayed. <!-- server -->
 - <kbd>Fix:</kbd> make the modifier icon in the file matrix header clickable. <!-- client -->
