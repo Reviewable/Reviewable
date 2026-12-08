@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Adm:</kbd> speed up pull request syncs with bot review comments. <!-- server -->
+
 <sub>2026 - 12</sub>
 
 <sub>**Enterprise release 5020.7957** (min 4882.7806 GHE ^2.19 || ^3) 2026-12-06 <!-- enterprise 5020.7957 --></sub>
