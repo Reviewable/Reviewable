@@ -218,10 +218,8 @@ The large purple **Show Diffs to Review** button (exact wording varies) will set
 For optional self-review, a file is skipped when the [self-review policy](#mark-reviewed) already covers all subsequent changes. If non-base changes still need self-review, the diff starts at your actual last self-review mark, including any intervening base changes.
 
 Authors can review designated files and self-review other files in the same review. In
-**review each commit** style, Automatic picks the earliest commit with outstanding designated
-work first. It leaves an optional file undiffed if showing that commit would skip earlier
-unreviewed changes. After the designated work is covered, a red Diffs revision marker signals
-that the next self-review diffs are ready. Click **Next** to work through them one commit at a time.
+**review each commit** style, Automatic selects the earliest commit with unreviewed changes
+across all files, including optional self-review. **Next** advances through those commits in order.
 
 Next to the button is a **file selection** dropdown with three **review overlap strategy** options. This setting changes which file diffs are suggested for the user to review when there are multiple participating reviewers. Changing this option in any review will implicitly set the default for any future reviews.
 
