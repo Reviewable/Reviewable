@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Upd:</kbd> show each pull request's review state in the stack line, with a hand where it's waiting on you. <!-- client -->
 - <kbd>Adm:</kbd> measure the Firebase cache eviction policy in shadow mode. <!-- server -->
 - <kbd>Adm:</kbd> use a separate list of review keys for the monthly database sweep. <!-- server -->
 - <kbd>Fix:</kbd> fix regex pattern for agent identity tags. <!-- client -->
