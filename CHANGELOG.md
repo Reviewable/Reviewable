@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> repair an interrupted status update when its delivery is replayed. <!-- server -->
 - <kbd>Fix:</kbd> make the modifier icon in the file matrix header clickable. <!-- client -->
 - <kbd>Adm:</kbd> stop checking GitHub admins after a task lease expires. <!-- server -->
 - <kbd>Fix:</kbd> let Esc blur text fields and keep their overlays open. <!-- client -->
