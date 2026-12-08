@@ -219,8 +219,9 @@ For optional self-review, a file is skipped when the [self-review policy](#mark-
 
 Authors can review designated files and self-review other files in the same review. In
 **review each commit** style, Automatic picks the earliest commit with outstanding designated
-work first. All applicable diffs end at that commit. After the designated work is covered,
-Automatic offers the earliest commit with remaining self-review changes.
+work first. It leaves an optional file undiffed if showing that commit would skip earlier
+unreviewed changes. After the designated work is covered, a red Diffs revision marker signals
+that the next self-review diffs are ready. Click **Next** to work through them one commit at a time.
 
 Next to the button is a **file selection** dropdown with three **review overlap strategy** options. This setting changes which file diffs are suggested for the user to review when there are multiple participating reviewers. Changing this option in any review will implicitly set the default for any future reviews.
 
