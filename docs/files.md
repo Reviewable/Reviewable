@@ -46,7 +46,8 @@ For example, enter `+path:src/parser/` and use the header's mark-all button to r
 
 Use `+for:me` to find files you are designated to review, including files you have already
 reviewed. Use `+designated:me` to find files that name you directly. Bare names can match both a
-username and a short team slug in the repository's organization. Use `+for:me/"code owners"` to
+username and a short team slug in the repository's organization. In `+for`, a team slug also
+matches designations for its ancestor teams. Use `+for:me/"code owners"` to
 match a designation in the **code owners** scope. The first slash begins the scope, and scopes
 match by their full name. Quote scopes containing spaces. See
 [designated reviewers](admincenter.md#designated-reviewers).
