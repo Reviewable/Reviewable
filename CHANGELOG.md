@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> stop checking GitHub admins after a task lease expires. <!-- server -->
 - <kbd>Fix:</kbd> let Esc blur text fields and keep their overlays open. <!-- client -->
 - <kbd>Adm:</kbd> speed up pull request syncs with bot review comments. <!-- server -->
 
