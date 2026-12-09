@@ -105,6 +105,12 @@ The `open`, `draft`, `queued`, `merged`, and `closed` filters are mutually exclu
 
 Your own files contribute to `+red` once you [start self-reviewing](reviews.md#user-roles), including with a draft mark, or the completion condition designates you as a reviewer. Optional self-review never matches `+deferred`; designated author reviews follow the normal deferral behavior.
 
+An author's file counter can show both the number of files to review as a
+[designated reviewer](admincenter.md#designated-reviewers) and a
+<span class="ui grey file-counter label">red&nbsp;dot<span class="self-review disc"></span></span>
+for optional self-review. The dot clears when the author finishes self-reviewing
+or all files are sufficiently reviewed.
+
 ::: tip
 Click the small **Set as your default** link to set the query that will automatically be applied when you load the page.
 :::
