@@ -1,16 +1,13 @@
-<sub>Upcoming</sub>
-
-- <kbd>Fix:</kbd> regenerate a discussion's summary when the GitHub comment it was made from is edited or removed. <!-- server -->
-- <kbd>Adm:</kbd> Reuse GitHub admin credentials for work on the same pull request. <!-- server -->
-- <kbd>Adm:</kbd> measure the Firebase cache eviction policy in shadow mode. <!-- server -->
-- <kbd>Adm:</kbd> use a separate list of review keys for the monthly database sweep. <!-- server -->
-- <kbd>Fix:</kbd> show the error when attempting to load a broken review in the completion condition playground. <!-- server -->
-- <kbd>Adm:</kbd> repair an interrupted status update when its delivery is replayed. <!-- server -->
-- <kbd>Adm:</kbd> stop checking GitHub admins after a task lease expires. <!-- server -->
-- <kbd>Adm:</kbd> speed up pull request syncs with bot review comments. <!-- server -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> regenerate a discussion's summary when the GitHub comment it was made from is edited or removed. <!-- server 5022 -->
+- <kbd>Adm:</kbd> Reuse GitHub admin credentials for work on the same pull request. <!-- server 5022 -->
+- <kbd>Adm:</kbd> measure the Firebase cache eviction policy in shadow mode. <!-- server 5022 -->
+- <kbd>Adm:</kbd> use a separate list of review keys for the monthly database sweep. <!-- server 5022 -->
+- <kbd>Fix:</kbd> show the error when attempting to load a broken review in the completion condition playground. <!-- server 5022 -->
+- <kbd>Adm:</kbd> repair an interrupted status update when its delivery is replayed. <!-- server 5022 -->
+- <kbd>Adm:</kbd> stop checking GitHub admins after a task lease expires. <!-- server 5022 -->
+- <kbd>Adm:</kbd> speed up pull request syncs with bot review comments. <!-- server 5022 -->
 - <kbd>Upd:</kbd> show each pull request's review state in the stack line, with a hand where it's waiting on you. <!-- client 7958 -->
 - <kbd>Fix:</kbd> fix regex pattern for agent identity tags. <!-- client 7958 -->
 - <kbd>Fix:</kbd> make the modifier icon in the file matrix header clickable. <!-- client 7958 -->
