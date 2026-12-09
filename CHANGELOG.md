@@ -20,7 +20,7 @@
 - <kbd>Adm:</kbd> reduce the data sent to connected clients when review completion changes. <!-- server 5021 -->
 - <kbd>Fix:</kbd> prevent a dashboard error when signing out with active agents. <!-- client 7957 -->
 - <kbd>Fix:</kbd> stabilize File Matrix directory labels and agent tags on toggle. <!-- client 7957 -->
-- <kbd>Upd:</kbd> move file state chips next to review buttons and summarize filtered files. <!-- client 7956 -->
+- <kbd>Upd:</kbd> move [file state chips](https://docs.reviewable.io/files#file-review-state) next to review buttons and summarize filtered files. <!-- client 7956 -->
 - <kbd>Fix:</kbd> clear the green draft color from file review chips after publishing. <!-- client 7956 -->
 - <kbd>Fix:</kbd> align the merge button text and use a single space before “when ready”. <!-- client 7956 -->
 - <kbd>Upd:</kbd> add a sidebar Next button to advance diffs and visit the first changed file, and hide mini Next buttons when unavailable. <!-- client 7956 -->
@@ -39,21 +39,21 @@
 - <kbd>Fix:</kbd> truncate long directory names in the sidebar file matrix. <!-- client 7954 -->
 - <kbd>Fix:</kbd> avoid an error when a pull request stack goes away. <!-- client 7954 -->
 - <kbd>Adm:</kbd> Add Firebase and CODEOWNERS cache telemetry to memory logs. <!-- server 5017 -->
-- <kbd>Upd:</kbd> show a list in a pull request's description that names only that pull request as a stack of one, and remove it from the description like a longer stack's. <!-- server 5017 -->
-- <kbd>Fix:</kbd> Offer revision compaction when a review is too large to sync. <!-- client 7953 -->
+- <kbd>Upd:</kbd> show a list in a pull request's description that names only that pull request as a [stack](https://docs.reviewable.io/admincenter#stacking-tools) of one, and remove it from the description like a longer stack's. <!-- server 5017 -->
+- <kbd>Fix:</kbd> Offer [revision compaction](https://docs.reviewable.io/files#compacting-revisions) when a review is too large to sync. <!-- client 7953 -->
 - <kbd>Fix:</kbd> fit review info panels to the space beside the sidebar. <!-- client 7952 -->
 - <kbd>Fix:</kbd> count only designated files for authors assigned to review. <!-- client 7952 -->
-- <kbd>Fix:</kbd> match quoted file paths and group names exactly in review filters. <!-- client 7952 -->
+- <kbd>Fix:</kbd> match quoted file paths and group names exactly in [review filters](https://docs.reviewable.io/files#filtering-files). <!-- client 7952 -->
 - <kbd>Upd:</kbd> find discussions by the original code in suggestions, including deletions. <!-- client 7952 -->
 - <kbd>Fix:</kbd> scroll to the automatically highlighted filter result as you type. <!-- client 7952 -->
 - <kbd>Fix:</kbd> keep filter guides available until you enter a query. <!-- client 7952 -->
 - <kbd>Fix:</kbd> improve contrast and spacing when displaying full agent tokens. <!-- client 7952 -->
 - <kbd>Adm:</kbd> Limit concurrent repository checks during enrollment and auto-connect. <!-- server 5016 -->
-- <kbd>Fix:</kbd> allow `syncRequestedReviewers` and `requestedTeams` to request actors with read-only access to the repository. <!-- server 5016 -->
-- <kbd>Upd:</kbd> let repos opt into running their custom completion condition on broken reviews (e.g., too many files) via a settings file, so it can decide the GitHub status instead of requiring an admin override. <!-- server 5016 -->
+- <kbd>Fix:</kbd> allow [`syncRequestedReviewers`](https://docs.reviewable.io/admincenter#syncrequestedreviewers) and [`requestedTeams`](https://docs.reviewable.io/admincenter#requestedteams) to request actors with read-only access to the repository. <!-- server 5016 -->
+- <kbd>Upd:</kbd> let repos opt into running their custom completion condition on [broken reviews](https://docs.reviewable.io/admincenter#broken-reviews) (e.g., too many files) via a [settings file](https://docs.reviewable.io/admincenter#completion-condition-script), so it can decide the GitHub status instead of requiring an admin override. <!-- server 5016 -->
   > Settings files now specify the completion condition script under `completion.script`; the old `completion-file` key keeps working.
 - <kbd>Adm<i>(saas)</i>:</kbd> report unhandled HTTP errors once. <!-- server 5016 -->
-- <kbd>Upd:</kbd> offer enrollment of the pull request into auto-merge, and cancellation of a pending auto-merge. <!-- client 7951 -->
+- <kbd>Upd:</kbd> offer enrollment of the pull request into [auto-merge](https://docs.reviewable.io/reviews#auto-merge), and cancellation of a pending auto-merge. <!-- client 7951 -->
 - <kbd>Fix:</kbd> prevent file panel outlines when scrolling with the keyboard. <!-- client 7951 -->
 - <kbd>Adm:</kbd> Add scheduler and resource-pressure counters to worker diagnostics. <!-- server 5015 -->
 - <kbd>Adm:</kbd> Support Firebase queue sharding. <!-- server 5015 -->
@@ -61,7 +61,7 @@
 - <kbd>Fix:</kbd> show a new revision when squashing commits would leave an obsolete entry in the Commits file. <!-- server 5015 -->
 - <kbd>Adm<i>(saas)</i>:</kbd> upgrade the Slack SDK and remove the temporary response-body retry workaround. <!-- server 5015 -->
 - <kbd>Fix:</kbd> don't offer a merge where GitHub is set to merge the pull request itself, since it refuses a merge asked for while auto-merge is enabled. <!-- client 7950 -->
-- <kbd>Upd:</kbd> group reviews needing your agents' attention in a dedicated dashboard section. <!-- client 7950 -->
+- <kbd>Upd:</kbd> group reviews needing your agents' attention in a dedicated [dashboard](https://docs.reviewable.io/dashboard) section. <!-- client 7950 -->
 - <kbd>Adm:</kbd> improve handling of Firebase and GitHub caches. <!-- server 5014 -->
 - <kbd>Adm:</kbd> break down PR sync and reconciliation latency. <!-- server 5014 -->
 - <kbd>Adm:</kbd> reduce review copying and skip timestamp-only reconciliation writes. <!-- server 5013 -->
@@ -72,7 +72,7 @@
 - <kbd>Adm<i>(saas)</i>:</kbd> keep connection indexing running when GitHub blocks a repository. <!-- server 5012 -->
 - <kbd>Adm:</kbd> preserve background task progress after errors and improve rollout delays. <!-- server 5011 -->
 - <kbd>Adm:</kbd> upgrade the Reviewable server runtime to Node.js 26. <!-- server 5010 -->
-- <kbd>New:</kbd> filter repositories by name and connection status in the Admin Center. <!-- client 7947 -->
+- <kbd>New:</kbd> [filter repositories](https://docs.reviewable.io/admincenter#filtering-repositories) by name and connection status in the Admin Center. <!-- client 7947 -->
 - <kbd>Fix:</kbd> Reduce startup overhead for headless agent/API operations. <!-- client 7947 -->
 - <kbd>Fix:</kbd> keep review panels centered as they fade in after loading. <!-- client 7947 -->
 - <kbd>Fix:</kbd> apply autocompleted command directives immediately. <!-- client 7947 -->
@@ -101,7 +101,7 @@
 - <kbd>Adm:</kbd> throttle oversized review retries and count only retained files. <!-- server 5004 -->
 - <kbd>Adm:</kbd> avoid full repository tree walks when looking up previous-base files <!-- server 5004 -->
 - <kbd>Adm:</kbd> suppress expected Firebase warnings during GitHub status handoff. <!-- server 5004 -->
-- <kbd>New:</kbd> navigate filtered files, discussions, and reviews by keyboard. <!-- client 7944 -->
+- <kbd>New:</kbd> navigate filtered [files](https://docs.reviewable.io/files#filtering-files), [discussions](https://docs.reviewable.io/discussions#filtering-discussions), and [reviews](https://docs.reviewable.io/dashboard#filter-reviews) by keyboard. <!-- client 7944 -->
 - <kbd>Fix:</kbd> show all repositories you can admin in the Admin Center for large organizations you don't own. <!-- client 7944 -->
 - <kbd>Fix:</kbd> anchor selected inline diff text to the correct side. <!-- client 7944 -->
 - <kbd>Fix:</kbd> keep done icons visible and remove duplicate review status icons in file headers. <!-- client 7944 -->
@@ -109,17 +109,17 @@
 - <kbd>Upd:</kbd> add a link to GitHub next to references to pull requests that link to their reviews. <!-- client 7944 -->
 - <kbd>Fix:</kbd> link references to pull requests in descriptions to their reviews, as in comments. <!-- client 7944 -->
 - <kbd>Fix:</kbd> leave links to pull requests and issues on other GitHub hosts alone, rather than treating them as the local ones with the same number. <!-- client 7944 -->
-- <kbd>New:</kbd> filter files and discussions with review item queries. <!-- client 7944 -->
+- <kbd>New:</kbd> filter [files](https://docs.reviewable.io/files#filtering-files) and [discussions](https://docs.reviewable.io/discussions#filtering-discussions) with review item queries. <!-- client 7944 -->
 - <kbd>Upd:</kbd> extend the protection, required checks and CODEOWNERS of the branch a stack lands on to stacks described by spr or the `stacks` option, not just the stacks GitHub manages. <!-- server 5003 -->
-- <kbd>Upd:</kbd> let custom completion conditions report timing splits and forks. <!-- server 5003 -->
+- <kbd>Upd:</kbd> let custom completion conditions report [timing splits and forks](https://docs.reviewable.io/admincenter#timing-a-condition). <!-- server 5003 -->
 - <kbd>Adm:</kbd> log completion condition request timings. <!-- server 5003 -->
-- <kbd>Upd:</kbd> recognize stacking tools that only write `#N` references or land pull requests by closing them, through new options for the `stacks` setting. <!-- server 5003 -->
+- <kbd>Upd:</kbd> recognize stacking tools that only write `#N` references or land pull requests by closing them, through new options for the [`stacks` setting](https://docs.reviewable.io/admincenter#stacking-tools). <!-- server 5003 -->
 - <kbd>Fix:</kbd> keep headless authentication refreshing after transient Firebase network failures. <!-- client 7943 -->
 - <kbd>Adm:</kbd> reduce queue leasing contention as the number of servers competing for tasks grows. <!-- server 5002 -->
 - <kbd>Adm:</kbd> let clients read server-created reconciliation tasks for dotted repositories. <!-- server 5002 -->
 - <kbd>Fix:</kbd> keep commit-message comment maps consistent when revision metadata changes. <!-- client 7942 -->
 - <kbd>Fix:</kbd> further reduce accidental collisions in draft cache keys and publication fingerprints. <!-- client 7942 -->
-- <kbd>New:</kbd> recognize stacks that a tool lists in each pull request's description, configured with the `stacks` option in `.reviewable/settings.yaml`. <!-- server 5001 -->
+- <kbd>New:</kbd> recognize stacks that a tool lists in each pull request's description, configured with the [`stacks` option](https://docs.reviewable.io/admincenter#stacking-tools) in `.reviewable/settings.yaml`. <!-- server 5001 -->
 - <kbd>Adm:</kbd> fix user sweeps failing on legacy malformed user records. <!-- server 5001 -->
 - <kbd>Fix:</kbd> make the `merge()` shortcut add the merge label or queue the merge where the repository is set up that way, as the merge button does. <!-- client 7941 -->
 
@@ -130,9 +130,9 @@
 - <kbd>Fix<i>(saas)</i>:</kbd> apply the protection of the branch a stack targets to every pull request in it. <!-- server 4998 -->
 - <kbd>Fix:</kbd> publish file-review-only drafts without waiting for a push. <!-- client 7940 -->
 - <kbd>Fix:</kbd> let disposition changes and acknowledgements publish alongside private notes or empty drafts, and honor the publish-on-push setting. <!-- client 7940 -->
-- <kbd>Upd:</kbd> recognize common dependency lockfiles as generated files. <!-- client 7940 -->
+- <kbd>Upd:</kbd> recognize common dependency lockfiles as [generated files](https://docs.reviewable.io/files#generated-files). <!-- client 7940 -->
 - <kbd>Adm<i>(saas)</i>:</kbd> Reduce contention in background queue leasing for some queues. <!-- server 4997 -->
-- <kbd>Upd:</kbd> include draft state and last revision key in status webhooks. <!-- server 4996 -->
+- <kbd>Upd:</kbd> include draft state and last revision key in [status webhooks](https://docs.reviewable.io/admincenter#webhook). <!-- server 4996 -->
 - <kbd>Adm:</kbd> enrich analytics events with more data and add a delivery ID for deduplication. <!-- client 7938 -->
 - <kbd>Adm:</kbd> report reviews published automatically after a push in analytics. <!-- client 7938 -->
 - <kbd>Fix:</kbd> include emojis from combined command drafts in review sentiments. <!-- client 7938 -->
@@ -149,7 +149,7 @@
 - <kbd>Fix:</kbd> Recognize reverted files after renaming them back to their original paths. <!-- client 7935 -->
 - <kbd>Fix:</kbd> handle AI backends that cannot fit the summary instructions. <!-- client 7934 -->
 - <kbd>Upd:</kbd> reuse clear comment titles as discussion summaries. <!-- client 7934 -->
-- <kbd>Upd:</kbd> include the pull request's stack in the completion webhook's payload, so integrations like chat bots can show where a pull request sits in its stack. <!-- server 4993 -->
+- <kbd>Upd:</kbd> include the pull request's stack in the [completion webhook's payload](https://docs.reviewable.io/admincenter#webhook), so integrations like chat bots can show where a pull request sits in its stack. <!-- server 4993 -->
 - <kbd>Fix:</kbd> defer GitHub sync when nested admin selection hits a cooldown. <!-- server 4993 -->
 - <kbd>Fix:</kbd> preserve request responses when an older attempt loses its lease. <!-- server 4993 -->
 - <kbd>Fix:</kbd> list an organization's repositories even when some are forks blocked by another organization's OAuth app restrictions, and warn about the missing ones. <!-- client 7933 -->
@@ -159,7 +159,7 @@
 - <kbd>Adm:</kbd> count completion preparation conflicts by repository and severity, and suppress their info-level error captures. <!-- server 4991 -->
   > If you were tracking cardinality for this event (in Sentry or custom error logs) you'll need to either switch to the new `reviews.completion_conflicts` metric or adjust your thresholds.
 - <kbd>New:</kbd> show the issues linked to a pull request in the pull request panel. <!-- client 7932 -->
-- <kbd>New:</kbd> render math in comments. <!-- client 7932 -->
+- <kbd>New:</kbd> render [math](https://docs.reviewable.io/discussions#replying-to-a-discussion) in comments. <!-- client 7932 -->
 - <kbd>Fix<i>(enterprise)</i>:</kbd> don't crash reviews open in other tabs when signing out. <!-- client 7932 -->
 - <kbd>Fix:</kbd> when a stacked PR is retargeted after the PR below it merges, let the rebase that follows replace the retargeting revision even if someone opened the review in between, instead of leaving the lower PR's files unreviewed. <!-- server 4990 -->
 - <kbd>Adm:</kbd> preserve repository sweep failures with safe decryption diagnostics. <!-- server 4990 -->
@@ -177,7 +177,7 @@
 - <kbd>Fix:</kbd> avoid crashing when reopening a review with Mermaid diagrams. <!-- client 7929 -->
 - <kbd>Adm:</kbd> reduce GitHub quota polling during review processing. <!-- server 4987 -->
 - <kbd>Fix:</kbd> keep Mermaid diagrams loadable across releases. <!-- client 7928 -->
-- <kbd>New:</kbd> render Mermaid diagrams in comments. <!-- client 7928 -->
+- <kbd>New:</kbd> render [Mermaid diagrams](https://docs.reviewable.io/discussions#replying-to-a-discussion) in comments. <!-- client 7928 -->
 - <kbd>Upd:</kbd> customize approval text with a personal preference. <!-- client 7928 -->
 - <kbd>Fix:</kbd> keep resolved discussions hidden when opening a review. <!-- client 7928 -->
 - <kbd>Fix:</kbd> reduce accidental collisions in draft cache keys and publication fingerprints. <!-- client 7928 -->
@@ -207,7 +207,7 @@
 
 <sub>2026 - 09</sub>
 
-- <kbd>Adm:</kbd> make the completion condition timeout configurable. <!-- server 4982 -->
+- <kbd>Adm:</kbd> make the [completion condition timeout](https://github.com/Reviewable/Reviewable/blob/master/enterprise/config.md#user-code-execution) configurable. <!-- server 4982 -->
 - <kbd>Fix:</kbd> show completion condition error messages and line numbers with the vm2 executor. <!-- server 4982 -->
 - <kbd>Fix:</kbd> prevent stale rename mappings from leaving reviews stuck loading or repeatedly triggering reconciliation. <!-- client 7922 -->
 - <kbd>Fix:</kbd> treat post-destruction model errors as cancellations. <!-- client 7922 -->

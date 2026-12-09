@@ -49,7 +49,7 @@ If you need more details about our security architecture or have any other conce
 
 The toggle next to each repository name indicates its connection status. While a repo is connected, Reviewable automatically creates a review for any open PR and inserts a link to the review into the PR description on GitHub.
 
-![reviewable repository connections](images/repositories_4.png){width=550}
+![reviewable repository connection toggles](images/repositories_1.png){width=540}
 
 The toggle's color reflects the state of the connection:
 
@@ -71,9 +71,25 @@ If a user has connected a repo but later leaves an organization, another admin w
 
 Each connected repository will have an "N open reviews" link under it that will take you to a repository-specific [reviews dashboard](dashboard.md).
 
+### Filtering repositories
+
+You can filter repositories by name or connection status in the field above the list.  Text matches any part of a name, or an abbreviation such as `ac` for `app-client`, and the best matches are listed first.  You can also use the predicates `+admin`, `+connected`, `+broken`, `+disconnected`, and `+repo:text` for a literal substring match.  Prefix a predicate with `-` to exclude it, such as `-broken`.  The [query syntax](files.md#filtering-files) is shared with the file and discussion matrices.  You can also combine predicates with commas, such as `+connected,broken`.
+
+The **repositories**, **connected**, **broken**, and **disconnected** links next to the field count the repositories matching the rest of the query.  Clicking one sets the status predicate in the filter, or removes it for **repositories**.  While the list is still loading, the counts end in "+" since more repositories may match.  Connection status isn't available to outside collaborators, so they won't see the counts.
+
+![reviewable repository filter](images/repositories_4.png){width=450}
+
+The filter defaults to `+admin`, which lists only the repositories whose connection you can manage.  Remove it to see every repository.
+
+::: tip
+The list shows up to 200 repositories, so refine the filter to find the rest.  If a note says some connected or broken repositories couldn't be matched with GitHub, the counts and status filters may leave those out.
+:::
+
 ### Connect all current and future repos {#current-and-future}
 
-There's also a special **All current and future repos** toggle.  When turned on by an organization owner, Reviewable will connect all current _and future_ repos in this organization and automatically create reviews for those repos. Reviewable will not connect any repos that were previously manually toggled off.
+The **Automatically connect** row above the repository list holds the toggles that connect repos without flipping each one by hand.  The **all current and future repos** toggle will connect Reviewable to all current _and future_ repos in this organization and automatically create reviews for those repos. Reviewable will not connect any repos that were previously manually toggled off.
+
+![reviewable automatically connect toggles](images/repositories_2.png){width=450}
 
 ::: danger
 You may wish to confirm the [settings](#repo-settings) of current repos and designate a [master repository](#applying-a-settings-yaml-file-to-multiple-repositories) for organization-wide settings before you turn on this feature.  By default, Reviewable will insert a link into all open PRs in all repos unless you've changed this setting beforehand.
@@ -81,14 +97,14 @@ You may wish to confirm the [settings](#repo-settings) of current repos and desi
 
 ### Create reviews for your own PRs
 
-Reviewable can create reviews for all PRs that you author across all repos.  If the **My PRs in any public repo** toggle is on, Reviewable will regularly scan your public PRs and create reviews for them (inserting a link into the PR), covering all of your open source contributions.
+Reviewable can create reviews for all PRs that you author across all repos.  These additional toggles can be found by selecting your username in the **Organization** dropdown.  If the **my PRs in any public repo** toggle is on, Reviewable will regularly scan your public PRs and create reviews for them (inserting a link into the PR), covering all of your open source contributions.
 
 ![reviewable connecting PRs from repositories](images/repositories_3.png){width=450}
 
-The same applies to private PRs for the **My PRs in any private repo** toggle, which gives you the flexibility to have only a subset of users in a private repo use Reviewable.
+The same applies to private PRs for the **my PRs in any private repo** toggle, which gives you the flexibility to have only a subset of users in a private repo use Reviewable.
 
 ::: danger
-The **My PRs in any private repo** setting is a legacy feature that may get removed in the future, since it was mainly used to constrain the set of contributors to avoid going over quota, and this can now be specified directly in a [subscription's configuration](subscriptions.md#team-constraints).  It will only work if the relevant repo has an active subscription at the time the PR is created and won't backfill if a subscription is created later.
+The **my PRs in any private repo** setting is a legacy feature that may get removed in the future, since it was mainly used to constrain the set of contributors to avoid going over quota, and this can now be specified directly in a [subscription's configuration](subscriptions.md#team-constraints).  It will only work if the relevant repo has an active subscription at the time the PR is created and won't backfill if a subscription is created later.
 :::
 
 ### Reviews in connected vs unconnected repos
@@ -623,7 +639,7 @@ Properties marked with `(*)` have additional notes below the sample review state
     requestedReviewers: [  // (*) Reviewers with an outstanding GitHub review request
       {username: 'pkaminski-test', participating: true}
     ],
-    requestedTeams: [
+    requestedTeams: [  // Teams with an outstanding GitHub review request, by bare team slug
       {slug: 'developers'}
     ],
     sanctions: [
@@ -1000,7 +1016,13 @@ Reviewable intentionally does not publish GitHub approvals when `disableGitHubAp
 A boolean that, if true, will synchronize GitHub requested reviewers from `pendingReviewers`.  (You should only set it if the repository is connected to Reviewable.)  This affects only GitHub requested reviewers, not Reviewable's own review state or dashboard, but can help surface the pull request and improve integration with other tools.  When set to `true`, the server will automatically update requested reviewers whenever `pendingReviewers` changes (including when the PR is first created) using any repo admin account.  The client will also force enable (`true`) or disable (`false`) the [**Sync requested reviewers**](reviews.md#sync-requested-reviewers) option when publishing via Reviewable.  Users can still manually request and unrequest reviewers, for example, by using [reviewer comment directives](discussions.md#inline-directives).
 
 #### `requestedTeams`
-A list of teams whose review should be requested for this PR.  The elements of the list are in the same format as `review.pullRequest.requestedTeams`, i.e. `{slug: 'org/team-slug'}`.  The PR's requested teams will be adjusted so they end up matching the list given here, adding or removing teams as necessary.
+A list of teams whose review should be requested for this PR.  The elements of the list are in the same format as `review.pullRequest.requestedTeams`, i.e. `{slug: 'team-slug'}`.  A slug qualified with the PR's own organization, such as `{slug: 'org/team-slug'}`, works too.  Reviewable compares the list with the PR's currently requested teams and requests or unrequests the difference on GitHub, so the PR ends up with exactly the teams given here.
+
+Requested teams are separate from `pendingReviewers`: you can't list a team there, and teams don't appear in the "waiting on" part of the review status description.  The [webhook](#webhook) payload lists them in `pullRequest.requestedTeams`, as bare slugs.
+
+::: danger
+Whenever this output changes the PR's requested teams, the change triggers the completion condition again.  If your condition computes a different list on every run, for example by flip-flopping between two teams or by fighting manual requests made on GitHub, it will loop.  Make sure that the list your condition returns is stable once it has been applied.
+:::
 
 #### `disableBranchUpdates`
 A boolean that, if true, will disable the ability to merge the target (base) branch into the source (head) branch in Reviewable's UI.  This is to avoid misclicks in workflows where developers are expected to rebase rather than merge.  (It's not possible to trigger a rebase through Reviewable's UI unfortunately.)

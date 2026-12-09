@@ -2,6 +2,10 @@
 
 Reviewable provides an MCP server that lets AI agents interact with code reviews, and a CLI for direct use in scripts or automation.  Agent identities control how each agent appears and operates in Reviewable, and what they can access, giving you visibility and control over agent activity.  This page covers how to set up and run the MCP server or CLI, and how to manage agent identities.
 
+::: tip
+Agents can use the MCP server and CLI on public repositories with any plan.  On private repositories, agent access requires the Business plan.  The Team plan doesn't include it, but you can try it with a [free 30-day Business trial](subscriptions.md#free-trial) while you're on the Team plan.
+:::
+
 ## Creating an agent identity
 
 You can manage sub-identities of your own account to be used by agents or other automation tools inside Reviewable.  This makes it easier to distinguish agent activity from your own, since agents operate under your GitHub account and have no separate identity there.

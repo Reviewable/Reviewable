@@ -23,12 +23,21 @@ The file matrix displays a history matrix showing all files and revisions. Here,
 
 ### Filtering files
 
-Use **Filter files** in the file matrix to find files by path, group, or review state. Results update live as files and their review status change. Matching is case-insensitive. The [query syntax](discussions.md#filtering-discussions) is shared with the discussion matrix. Spaces combine terms with AND, and quotes keep a phrase or predicate value together. Prefix a predicate with `+` to require it or `-` to exclude it. A positive comma list matches any predicate, such as `+group:Tests,group:Docs`. A negative comma list excludes files matching *all* listed predicates. Each item in a comma list needs its full predicate: `+group:Tests,group:Docs`, not `+group:Tests,Docs`.
+Use **Filter files** in the file matrix to quickly find files by path, group, or review state.  Results update live as files and their review status change.
+
+![reviewable filtering files](images/filtering_files.gif)
+
+::: tip
+Press `/` to focus the file filter and select its contents. If the sidebar is collapsed, the shortcut opens the file matrix overlay.  The shortcut is also available as `filterFiles()` in [custom key bindings](accountsettings.md#custom-key-bindings), and may need to be added manually to a custom bindings file: `["/", "Filter files", "filterFiles()"]`.
+:::
+
+Typing a text term highlights the best visible match.  Use ↑ and ↓ to move through visible rows in matrix order, even for a query made up entirely of predicates.  Press Enter to open the highlighted file and close the overlay. Clearing the query or moving the mouse over the matrix clears the highlight.  Additionally, you can use the `shift+x` shortcut to mark all matching files as reviewed from the keyboard.
+
+The [query syntax](discussions.md#filtering-discussions) is shared with the discussion matrix. Matching is case-insensitive. Spaces combine terms with AND, and quotes keep a phrase or predicate value together. Prefix a predicate with `+` to require it or `-` to exclude it. A positive comma list matches any predicate, such as `+group:Tests,group:Docs`. A negative comma list excludes files matching *all* listed predicates. Each item in a comma list needs its full predicate: `+group:Tests,group:Docs`, not `+group:Tests,Docs`.
 
 Unquoted text matches substrings and abbreviations in file paths. For example, `ker` matches
 `Dockerfile`, and `frr` matches `file-revisions-row.vue`. Abbreviations can start or skip ahead at
-word boundaries and slashes. Use quotes for a contiguous phrase, or use
-`+path:src/parser/` to match a literal path fragment when filtering files for a bulk action.
+word boundaries and slashes. Use quotes for a contiguous phrase, or `+path:` to match a literal path fragment.
 
 | Predicate | Matches |
 | --- | --- |
@@ -42,20 +51,17 @@ word boundaries and slashes. Use quotes for a contiguous phrase, or use
 
 For example, enter `+path:src/parser/` and use the header's mark-all button to review that directory. Use `+diffed` to work with the files currently shown in the flow, or `+needs:me -virtual` to find non-virtual files that need your review. Use separate negative terms such as `-group:Tests -group:Docs` to exclude files matching either group name.
 
-The file count, group summaries, and statistics reflect the matching files. While filtered, counts include the unfiltered total, such as **2/4 files**. Group counts use that group's total. Header revision selection, marking all files or a group reviewed, and opening files in tabs or your editor apply only to matching files, including matches inside collapsed groups. Undo reverses the original mark-all operation even if those files have since disappeared from the filter. Filtering leaves the review flow and saved group expansion state unchanged.
-
-Press `/` to focus the file filter and select its contents. If the sidebar is collapsed, the
-shortcut opens the file matrix overlay. Typing a text term highlights the best visible match.
-Use ↑ and ↓ to move through visible rows in matrix order, even for a query made up entirely of
-predicates. Press Enter to open the highlighted file and close the overlay. Clearing the query or
-moving the mouse over the matrix clears the highlight. The shortcut is also available as
-`filterFiles()` in [custom key bindings](accountsettings.md#custom-key-bindings).
+The file count, group summaries, header review state chip, and statistics reflect the matching files. While filtered, counts include the unfiltered total, such as **2/4 files**. Group counts use that group's total. Header revision selection, marking all files or a group reviewed, and opening files in tabs or your editor apply only to matching files, including matches inside collapsed groups. Undo reverses the original mark-all operation even if those files have since disappeared from the filter. Filtering leaves the review flow and saved group expansion state unchanged.
 
 Incomplete or invalid queries get a red outline while the last valid query remains active. Open the dropdown by clicking <i class="dropdown icon" role="img" aria-label="the caret"/>, then click **Set as your default** to save the query for the current role. The reviewer default covers all reviews you did not author. A trailing checkmark indicates that the current query matches your default. Discussion matrix defaults are independent. The <i class="close icon"/> clears the current query. Click **Clear your default** in the dropdown afterward to remove the saved default for the current role.
 
 ### File list
 
-The file matrix lists all the files in the pull request.  They're organized hierarchically, with files listed before subdirectories at every level.  Hover over a nested directory path to see the full path.  Obsolete files that once had changes but now have no differences with the target branch are automatically placed in the ↺ **Reverted** group. Select it to reveal the hidden files, or choose **ungroup** to return them to the main file list.
+The file matrix lists all the files in the pull request.  They're organized hierarchically, with files listed before subdirectories at every level.
+
+![reviewable file matrix](images/filematrix_8.png){width=550px}
+
+Hover over a nested directory path to see the full path.  Obsolete files that once had changes but now have no differences with the target branch are automatically placed in the ↺ **Reverted** group. Select it to reveal the hidden files, or choose **ungroup** to return them to the main file list.
 
 Click the file path to move directly to the diff for that file. Hold down `⌘`, `Ctrl`, `Alt` or `⇧` key (or combinations thereof) when clicking to open the file diff in a new browser tab, on GitHub, or [in your editor](accountsettings#external-editor-line-link-template).  To open every file at once, do the same on the "N files" indicator in the matrix header.
 
@@ -63,7 +69,11 @@ Click the file path to move directly to the diff for that file. Hold down `⌘`,
 File paths in italics indicate that the file is currently omitted from the file contents area because there's nothing interesting to see in it at the current diff bounds, but clicking will force it to appear.
 :::
 
-To the left of the file path there's a button to [mark the file as reviewed](#mark-reviewed).  The header has a corresponding button to mark all files as reviewed (if certain conditions hold — otherwise, a tooltip will tell you why it's disabled), with an option to undo the action immediately afterwards.
+At the far left of each row is the [file review state](#file-review-state) chip.  Click it for full details about who has reviewed the file and whether anyone still needs to review it.  The chip in the matrix header sums up all files in the same way.  To reduce visual noise, chips for fully reviewed files are dimmed in the file matrix until you hover over them or open their dropdown.
+
+![reviewable file matrix review state chip](images/filematrix_2.png){width=520}
+
+To the right of the chip is a button to [mark the file as reviewed](#mark-reviewed).  The header has a corresponding button to mark all files as reviewed (if certain conditions hold — otherwise, a tooltip will tell you why it's disabled), with an option to undo the action immediately afterwards.
 
 ![reviewable file matrix mark reviewed](images/filematrix_1.png){width=520px}
 
@@ -71,15 +81,11 @@ To the right of the file path you can optionally see reviewer avatars that provi
 
 ![reviewable file matrix user avatars](images/filematrix_3.png){width=520px}
 
-Further to the right is the [file review state](#file-review-state) chip that you can click on for full details regarding who has reviewed a file and whether anyone still needs to review it.  Chips for fully reviewed files are hidden from the file matrix to reduce visual noise, but will show up on hover.
-
-![reviewable file matrix review state chip](images/filematrix_2.png){width=520}
-
 Off the right side of the matrix are delta stats for the current diffs, showing lines <span class="text-orange">changed</span>, <span class="text-green">added</span>, and <span class="text-red">deleted</span>.  If a file is binary or isn't currently diffed, no delta stats will be shown.  The total of all displayed delta stats is displayed overhead, inline with the column header.  Other information you may find here includes [code coverage](admincenter#code-coverage) statistics and a dropdown <i class="grey commit icon"/> with a list of commits included in the current diff bounds.
 
 The elements above can be turned on or off via a small menu icon <i class="icon matrix columns ui bare icon button dropdown-target"/> to the right of the file matrix.  You can also force all elements to appear "all in overlay" when the file matrix is opened in full-screen overlay mode.  If the matrix is wider than the available space, you can scroll it left and right to see all the revisions and these stats.
 
-![reviewable file matrix options](images/filematrix_4.png){width=520}
+![reviewable file matrix options](images/filematrix_4.png){width=620}
 
 To enter full-screen mode, click the <i class="maximize icon"></i> icon in the sidebar on the **Files** tab or click the <i class="files icon"></i> File matrix icon when the sidebar is collapsed.
 
@@ -89,7 +95,7 @@ Files can also be grouped, like for the **Tests** group in the File matrix scree
 
 Each column in the matrix represents a single revision of each of the files in the review. Each revision consists of one or more commits.  The headings vary in style to indicate the different kinds of revisions.
 
-![reviewable file matrix column headings](images/filematrix_5.png){width=480}
+![reviewable file matrix column headings](images/filematrix_5.png){width=520}
 
 Label | Meaning
 :----:|---------
@@ -108,13 +114,13 @@ A file's evolution over the course of the pull request is summarized in both the
 
 The parentheses in a row are the current left and right diff bounds for the file. To adjust the diff bounds, click on one desired revision bound and drag to the other one.  You can also just click on a revision to adjust the nearest bound.
 
-![revision cells demo](images/revision_cells.gif)
+![revision cells demo](images/revision_cells.gif){width=640}
 
 ### Revision markers
 
 Colors and icons in the revision cells summarize what happened in the pull request at each revision, as well as the latest review marks.
 
-![reviewable file matrix cells](images/filematrix_6.png){width=510}
+![reviewable file matrix cells](images/filematrix_6.png){width=500}
 
 State | Meaning
 :----:|---------
@@ -135,7 +141,7 @@ State | Meaning
 
 A revision cell can also flag that a file picked up a change from the *base* branch at that revision — independently of whatever else was pushed to the PR — since Reviewable only computes this once a merge, rebase, or similar actually lands a base commit into a revision.
 
-![reviewable file matrix base change states](images/filematrix_7.png){width=510}
+![reviewable file matrix base change states](images/filematrix_7.png){width=520}
 
 State | Meaning
 :----:|---------
@@ -170,10 +176,6 @@ While the review button above indicates your personal state for the file at the 
 
 ![reviewable file matrix review state chip](images/filematrix_2.png){width=520}
 
-::: tip
-Chips for sufficiently reviewed files are hidden in the file matrix until hovered over, making it easy to see what still needs review.  File chips are always shown in individual file panel headers.
-:::
-
 The various possible states are:
 
 State | Meaning
@@ -189,7 +191,7 @@ State | Meaning
 
 Clicking on the state icon <i class="red designation anyone icon"/> will reveal all the details about a file's current review state:  who needs to review it and why, who has already reviewed it, and (when relevant) who reviewed it at revisions prior to the latest one.
 
-![reviewable file state review chip](images/file_state_review_chip.gif){width=550px}
+![reviewable file matrix review state chip details](images/filematrix_9.png){width=520}
 
 By default, Reviewable can only tell who has reviewed a file and infer some basic information about who should review it from a `CODEOWNERS` file, if present.  To unlock the full power of this feature — including indicating the scope (e.g., "security" or "accessibility") of each requested review, when a scope has been satisfied, or whether only specific people's reviews are needed — you'll need to [create designated reviewers](admincenter.md#designated-reviewers) in the custom review completion condition.
 
@@ -295,15 +297,17 @@ Below the [top-level discussions](discussions.md) you'll find the file contents.
 
 ### File header
 
-The file path and name are shown at the top of each file diff panel.  If the file paths are too long some may be collapsed in places with a &hellip;; hover over the path or swipe to expand and see the full path.  You can click on the path to activate a dropdown menu with relevant actions, such as opening the file in your editor, copying the file path, or starting a new file-level discussion.
+The file path and name are shown at the top of each file diff panel.
 
-The header holds the standard [mark as reviewed](#mark-reviewed) button, a [review state chip](#file-review-state), and [revision cells](#revision-cells) for adjusting diff bounds.
+![reviewable file diffs](images/filediffs_1.png)
+
+If the file paths are too long some may be collapsed in places with a &hellip;; hover over the path or swipe to expand and see the full path.  You can click on the path to activate a dropdown menu with relevant actions, such as opening the file in your editor, copying the file path, or starting a new file-level discussion.
+
+The header holds a [review state chip](#file-review-state), the standard [mark as reviewed](#mark-reviewed) button, and [revision cells](#revision-cells) for adjusting diff bounds.
 
 To the right of the cells you'll see the delta stats for the current diff, showing lines <span class="text-orange">changed</span>, <span class="text-green">added</span>, and <span class="text-red">deleted</span>.
 
 If you've set up a [code coverage](admincenter.md#code-coverage) feed then you may see an umbrella in the header with a coverage percentage, and a dropdown menu that has further details.  The diffs will then also show coverage bars; you can [customize the colors](tips#code-coverage-bars) if desired.
-
-![reviewable file diffs](images/filediffs_1.png)
 
 ::: tip
 Any special messages will appear immediately underneath the header.  These include notices of renamed files, explanations for why a diff isn't showing, etc.
