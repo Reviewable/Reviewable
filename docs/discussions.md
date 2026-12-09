@@ -69,10 +69,6 @@ Comments, draft previews and the pull request description also render diagrams a
 * **Mermaid diagrams**: a fenced code block tagged `mermaid` renders as a [Mermaid](https://mermaid.js.org/) diagram that follows your light or dark theme.  Diagram layouts can differ slightly from GitHub's.  If a diagram fails to render, Reviewable shows its source along with the error.
 * **Math**: `$…$` renders inline math, while `$$…$$` and fenced code blocks tagged `math` render display math, typeset with [KaTeX](https://katex.org/).
 
-::: warning
-Quoting a diagram or formula in a reply turns it back into its source.
-:::
-
 ### Inline directives
 
 You can add inline directives in any comment to quickly manage labels, milestones, assignees, and reviewers. Reviewable keeps this feature text-based (rather than adding extra UI) so you can work entirely from the keyboard, whether you’re using the web app, replying by email, or posting on GitHub. It also leaves a clear, readable record in the comment itself.

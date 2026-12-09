@@ -31,13 +31,13 @@ Use **Filter files** in the file matrix to quickly find files by path, group, or
 Press `/` to focus the file filter and select its contents. If the sidebar is collapsed, the shortcut opens the file matrix overlay.  The shortcut is also available as `filterFiles()` in [custom key bindings](accountsettings.md#custom-key-bindings), and may need to be added manually to a custom bindings file: `["/", "Filter files", "filterFiles()"]`.
 :::
 
-Typing a text term highlights the best visible match.  Use ↑ and ↓ to move through visible rows in matrix order, even for a query made up entirely of predicates.  Press Enter to open the highlighted file and close the overlay. Clearing the query or moving the mouse over the matrix clears the highlight.  Additionally, you can use the `shift+x` shortcut to mark all matching files as reviewed from the keyboard.
+Typing a text term highlights the best visible match.  Use ↑ and ↓ to move through visible rows in matrix order, even for a query made up entirely of predicates.  Press Enter to open the highlighted file and close the overlay.  The same arrow key and Enter navigation also works in the [discussion matrix](discussions.md#filtering-discussions) and on the [dashboard](dashboard.md). Clearing the query or moving the mouse over the matrix clears the highlight.  Additionally, you can use the `shift+x` shortcut to mark all matching files as reviewed from the keyboard.
 
 The [query syntax](discussions.md#filtering-discussions) is shared with the discussion matrix. Matching is case-insensitive. Spaces combine terms with AND, and quotes keep a phrase or predicate value together. Prefix a predicate with `+` to require it or `-` to exclude it. A positive comma list matches any predicate, such as `+group:Tests,group:Docs`. A negative comma list excludes files matching *all* listed predicates. Each item in a comma list needs its full predicate: `+group:Tests,group:Docs`, not `+group:Tests,Docs`.
 
 Unquoted text matches substrings and abbreviations in file paths. For example, `ker` matches
 `Dockerfile`, and `frr` matches `file-revisions-row.vue`. Abbreviations can start or skip ahead at
-word boundaries and slashes. Use quotes for a contiguous phrase, or `path:` to match a literal path fragment.
+word boundaries and slashes. Use quotes for a contiguous phrase, or `+path:` to match a literal path fragment.
 
 | Predicate | Matches |
 | --- | --- |
@@ -175,10 +175,6 @@ Review marks remain in a draft state and are only visible to you until [publishe
 While the review button above indicates your personal state for the file at the current right diff bound, the square "review chip" icon <i class="red designation anyone icon"/> shows the file's overall state at the latest revision.  The two may not always agree: for example, a file may need your overall review but not at your current diff bounds, or a file may have been sufficiently reviewed but you set your [review overlap strategy](reviews#file-review-type) to personally review all files.
 
 ![reviewable file matrix review state chip](images/filematrix_2.png){width=520}
-
-::: tip
-Chips for sufficiently reviewed files are dimmed in the file matrix until you hover over them or open their dropdown, making it easy to see what still needs review.  Chips in file panel headers are never dimmed.
-:::
 
 The various possible states are:
 

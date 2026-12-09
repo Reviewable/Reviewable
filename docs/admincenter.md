@@ -73,14 +73,16 @@ Each connected repository will have an "N open reviews" link under it that will 
 
 ### Filtering repositories
 
-You can filter repositories by name or connection status in the field above the list.  Text matches any part of a name, or an abbreviation such as `ac` for `app-client`.  You can also use the predicates `+admin`, `+connected`, `+broken`, `+disconnected`, and `+repo:text` for a literal substring match.  Prefix a predicate with `-` to exclude it, such as `-broken`.  Organization members can also click the **connected**, **broken**, and **disconnected** counts next to the field to filter by status.
+You can filter repositories by name or connection status in the field above the list.  Text matches any part of a name, or an abbreviation such as `ac` for `app-client`, and the best matches are listed first.  You can also use the predicates `+admin`, `+connected`, `+broken`, `+disconnected`, and `+repo:text` for a literal substring match.  Prefix a predicate with `-` to exclude it, such as `-broken`.  The [query syntax](files.md#filtering-files) is shared with the file and discussion matrices.  You can also combine predicates with commas, such as `+connected,broken`.
+
+The **repositories**, **connected**, **broken**, and **disconnected** links next to the field count the repositories matching the rest of the query.  Clicking one sets the status predicate in the filter, or removes it for **repositories**.  While the list is still loading, the counts end in "+" since more repositories may match.  Connection status isn't available to outside collaborators, so they won't see the counts.
 
 ![reviewable repository filter](images/repositories_4.png){width=450}
 
 The filter defaults to `+admin`, which lists only the repositories whose connection you can manage.  Remove it to see every repository.
 
 ::: tip
-The list shows up to 200 repositories, so refine the filter to find the rest.
+The list shows up to 200 repositories, so refine the filter to find the rest.  If a note says some connected or broken repositories couldn't be matched with GitHub, the counts and status filters may leave those out.
 :::
 
 ### Connect all current and future repos {#current-and-future}
