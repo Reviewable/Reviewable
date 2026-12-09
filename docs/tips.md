@@ -23,7 +23,7 @@ The examples below are sourced from https://experiments.reviewable.io, which can
 
 ### Hide self-review markers
 
-Choose **Hide self-review markers** in [UI experiments](https://experiments.reviewable.io), then paste the generated URL into [Custom stylesheet URL](accountsettings.md#custom-stylesheet). This hides self-review dots in review buttons, revision cells, and sidebar/dashboard file counters without changing self-review behavior.
+Choose **Hide self-review markers** in [UI experiments](https://experiments.reviewable.io), then paste the generated URL into [Custom stylesheet URL](accountsettings.md#custom-stylesheet). This hides self-review <span class="ui grey file-counter label">dots<span class="self-review disc"></span></span> in review buttons, revision cells, and sidebar/dashboard file counters without changing self-review behavior.
 
 ### Line numbers
 
