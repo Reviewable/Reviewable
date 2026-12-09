@@ -2,18 +2,19 @@
 
 - <kbd>Fix:</kbd> regenerate a discussion's summary when the GitHub comment it was made from is edited or removed. <!-- server -->
 - <kbd>Adm:</kbd> Reuse GitHub admin credentials for work on the same pull request. <!-- server -->
-- <kbd>Upd:</kbd> show each pull request's review state in the stack line, with a hand where it's waiting on you. <!-- client -->
 - <kbd>Adm:</kbd> measure the Firebase cache eviction policy in shadow mode. <!-- server -->
 - <kbd>Adm:</kbd> use a separate list of review keys for the monthly database sweep. <!-- server -->
-- <kbd>Fix:</kbd> fix regex pattern for agent identity tags. <!-- client -->
 - <kbd>Fix:</kbd> show the error when attempting to load a broken review in the completion condition playground. <!-- server -->
 - <kbd>Adm:</kbd> repair an interrupted status update when its delivery is replayed. <!-- server -->
-- <kbd>Fix:</kbd> make the modifier icon in the file matrix header clickable. <!-- client -->
 - <kbd>Adm:</kbd> stop checking GitHub admins after a task lease expires. <!-- server -->
-- <kbd>Fix:</kbd> let Esc blur text fields and keep their overlays open. <!-- client -->
 - <kbd>Adm:</kbd> speed up pull request syncs with bot review comments. <!-- server -->
 
 <sub>2026 - 12</sub>
+
+- <kbd>Upd:</kbd> show each pull request's review state in the stack line, with a hand where it's waiting on you. <!-- client 7958 -->
+- <kbd>Fix:</kbd> fix regex pattern for agent identity tags. <!-- client 7958 -->
+- <kbd>Fix:</kbd> make the modifier icon in the file matrix header clickable. <!-- client 7958 -->
+- <kbd>Fix:</kbd> let Esc blur text fields and keep their overlays open. <!-- client 7958 -->
 
 <sub>**Enterprise release 5020.7957** (min 4882.7806 GHE ^2.19 || ^3) 2026-12-06 <!-- enterprise 5020.7957 --></sub>
 
