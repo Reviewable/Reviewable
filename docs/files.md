@@ -219,11 +219,7 @@ The large purple **Show Diffs to Review** button (exact wording varies) will set
 
 For optional self-review, a file is skipped when the [self-review policy](#mark-reviewed) already covers all subsequent changes. If non-base changes still need self-review, the diff starts at your actual last self-review mark, including any intervening base changes.
 
-Authors can review designated files and self-review other files in the same review.  In
-[**review each commit**](#revision-commits) style, Reviewable starts at the earliest commit with
-unreviewed changes across all files, including files left to self-review.  Once you've marked
-that commit's files, click **Next diffs to review**, or **Next** in the status bar or sidebar, to
-move on to the following commit.
+Authors can review designated files and self-review other files in the same review.  With **Revision mapping** set to [**Review each commit separately**](#review-style) and [initial diff bounds](#preferences) set to **Automatic**, Reviewable opens the review at the earliest commit with unreviewed changes across all files, including files left to self-review.  Once you've marked that commit's files, click **Next diffs to review**, or **Next** in the status bar or sidebar, to move on to the following commit.
 
 Next to the button is a **file selection** dropdown with three **review overlap strategy** options. This setting changes which file diffs are suggested for the user to review when there are multiple participating reviewers. Changing this option in any review will implicitly set the default for any future reviews.
 
