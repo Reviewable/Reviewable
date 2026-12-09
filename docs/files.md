@@ -44,13 +44,15 @@ word boundaries and slashes. Use quotes for a contiguous phrase, or use
 
 For example, enter `+path:src/parser/` and use the header's mark-all button to review that directory. Use `+diffed` to work with the files currently shown in the flow, or `+needs:me -virtual` to find non-virtual files that need your review. Use separate negative terms such as `-group:Tests -group:Docs` to exclude files matching either group name.
 
-Use `+for:me` to find files you are designated to review, including files you have already
-reviewed. Use `+designated:me` to find files that name you directly. Bare names can match both a
-username and a short team slug in the repository's organization. In `+for`, a team slug also
-matches designations for its ancestor teams. Use `+for:me/"code owners"` to
-match a designation in the **code owners** scope. The first slash begins the scope, and scopes
-match by their full name. Quote scopes containing spaces. See
-[designated reviewers](admincenter.md#designated-reviewers).
+Use `+for:me` to find files you're [designated to review](admincenter.md#designated-reviewers),
+including files you've already reviewed.  Use `+designated:me` to find files designated for
+your username, not through a team or `anyone`.  Bare names can match both a username and a short
+team slug in the repository's organization.  In `+for`, a team slug also matches designations for
+its ancestor teams.
+
+To match designations in one scope, add the scope after a slash, such as `+for:me/"code owners"`
+for the **code owners** scope.  Everything after the first slash is the scope, which has to match
+in full.  Put quotes around a scope that contains spaces.
 
 The file count, group summaries, and statistics reflect the matching files. While filtered, counts include the unfiltered total, such as **2/4 files**. Group counts use that group's total. Header revision selection, marking all files or a group reviewed, and opening files in tabs or your editor apply only to matching files, including matches inside collapsed groups. Undo reverses the original mark-all operation even if those files have since disappeared from the filter. Filtering leaves the review flow and saved group expansion state unchanged.
 
@@ -217,9 +219,11 @@ The large purple **Show Diffs to Review** button (exact wording varies) will set
 
 For optional self-review, a file is skipped when the [self-review policy](#mark-reviewed) already covers all subsequent changes. If non-base changes still need self-review, the diff starts at your actual last self-review mark, including any intervening base changes.
 
-Authors can review designated files and self-review other files in the same review. In
-**review each commit** style, Automatic selects the earliest commit with unreviewed changes
-across all files, including optional self-review. **Next** advances through those commits in order.
+Authors can review designated files and self-review other files in the same review.  In
+[**review each commit**](#revision-commits) style, Reviewable starts at the earliest commit with
+unreviewed changes across all files, including files left to self-review.  Once you've marked
+that commit's files, click **Next diffs to review**, or **Next** in the status bar or sidebar, to
+move on to the following commit.
 
 Next to the button is a **file selection** dropdown with three **review overlap strategy** options. This setting changes which file diffs are suggested for the user to review when there are multiple participating reviewers. Changing this option in any review will implicitly set the default for any future reviews.
 
