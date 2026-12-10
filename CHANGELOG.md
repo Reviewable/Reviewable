@@ -1,14 +1,14 @@
 <sub>Upcoming</sub>
 
 - <kbd>Fix:</kbd> recognize GitHub rulesets that require conversations to be resolved before merging. <!-- server -->
-- <kbd>Fix:</kbd> keep encrypted reviews usable when another tab finishes signing out during a new sign-in. <!-- client -->
-- <kbd>Fix:</kbd> keep a newer session signed in when another tab rejects an earlier sign-in. <!-- client -->
-- <kbd>Fix:</kbd> let a queued sign-in finish when its tab rejects an earlier sign-in from another tab. <!-- client -->
-- <kbd>Fix:</kbd> keep sign-in working across tabs when localStorage is full. <!-- client -->
-- <kbd>Fix:</kbd> keep Mermaid flowchart labels from being cut off in Chrome on scaled displays. <!-- client -->
 
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> keep encrypted reviews usable when another tab finishes signing out during a new sign-in. <!-- client 7959 -->
+- <kbd>Fix:</kbd> keep a newer session signed in when another tab rejects an earlier sign-in. <!-- client 7959 -->
+- <kbd>Fix:</kbd> let a queued sign-in finish when its tab rejects an earlier sign-in from another tab. <!-- client 7959 -->
+- <kbd>Fix:</kbd> keep sign-in working across tabs when localStorage is full. <!-- client 7959 -->
+- <kbd>Fix:</kbd> keep Mermaid flowchart labels from being cut off in Chrome on scaled displays. <!-- client 7959 -->
 - <kbd>Fix:</kbd> regenerate a discussion's summary when the GitHub comment it was made from is edited or removed. <!-- server 5022 -->
 - <kbd>Adm:</kbd> Reuse GitHub admin credentials for work on the same pull request. <!-- server 5022 -->
 - <kbd>Adm:</kbd> measure the Firebase cache eviction policy in shadow mode. <!-- server 5022 -->
