@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Fix:</kbd> keep Mermaid flowchart labels from being cut off in Chrome on scaled displays. <!-- client -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Fix:</kbd> regenerate a discussion's summary when the GitHub comment it was made from is edited or removed. <!-- server 5022 -->
