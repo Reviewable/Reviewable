@@ -1,5 +1,8 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> keep encrypted reviews usable when another tab finishes signing out during a new sign-in. <!-- client -->
+- <kbd>Fix:</kbd> keep a newer session signed in when another tab rejects an earlier sign-in. <!-- client -->
+- <kbd>Fix:</kbd> let a queued sign-in finish when its tab rejects an earlier sign-in from another tab. <!-- client -->
 - <kbd>Fix:</kbd> keep sign-in working across tabs when localStorage is full. <!-- client -->
 - <kbd>Fix:</kbd> keep Mermaid flowchart labels from being cut off in Chrome on scaled displays. <!-- client -->
 
