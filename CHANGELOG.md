@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> keep sign-in working across tabs when localStorage is full. <!-- client -->
 - <kbd>Fix:</kbd> keep Mermaid flowchart labels from being cut off in Chrome on scaled displays. <!-- client -->
 
 <sub>2026 - 12</sub>
