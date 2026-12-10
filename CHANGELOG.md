@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> recognize GitHub rulesets that require conversations to be resolved before merging. <!-- server -->
 - <kbd>Fix:</kbd> keep encrypted reviews usable when another tab finishes signing out during a new sign-in. <!-- client -->
 - <kbd>Fix:</kbd> keep a newer session signed in when another tab rejects an earlier sign-in. <!-- client -->
 - <kbd>Fix:</kbd> let a queued sign-in finish when its tab rejects an earlier sign-in from another tab. <!-- client -->
