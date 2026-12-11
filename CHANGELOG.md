@@ -2,13 +2,13 @@
 
 - <kbd>New:</kbd> promote top-level comments matching a repository's rules to discussions of their own. <!-- server -->
 - <kbd>Fix:</kbd> replies sent on their own to a general discussion now link to it, so GitHub replies quoting them land back in that discussion. <!-- server -->
-- <kbd>Fix:</kbd> Prevent draft comments that change labels, milestones, or assignees from getting stuck while a review loads. The completion status reflects edits made during that wait. <!-- client -->
 - <kbd>Adm:</kbd> Log worker storage reads and file refaults. <!-- server -->
-- <kbd>Fix:</kbd> say "Branch" on the merge button where a merge lands only the bottom-most pull request of a stack. <!-- client -->
 - <kbd>Fix:</kbd> recognize GitHub rulesets that require conversations to be resolved before merging. <!-- server -->
 
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> Prevent draft comments that change labels, milestones, or assignees from getting stuck while a review loads. The completion status reflects edits made during that wait. <!-- client 7960 -->
+- <kbd>Fix:</kbd> say "Branch" on the merge button where a merge lands only the bottom-most pull request of a stack. <!-- client 7960 -->
 - <kbd>Fix:</kbd> keep encrypted reviews usable when another tab finishes signing out during a new sign-in. <!-- client 7959 -->
 - <kbd>Fix:</kbd> keep a newer session signed in when another tab rejects an earlier sign-in. <!-- client 7959 -->
 - <kbd>Fix:</kbd> let a queued sign-in finish when its tab rejects an earlier sign-in from another tab. <!-- client 7959 -->
