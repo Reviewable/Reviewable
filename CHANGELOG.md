@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> Log worker storage reads and file refaults. <!-- server -->
 - <kbd>Fix:</kbd> say "Branch" on the merge button where a merge lands only the bottom-most pull request of a stack. <!-- client -->
 - <kbd>Fix:</kbd> recognize GitHub rulesets that require conversations to be resolved before merging. <!-- server -->
 
