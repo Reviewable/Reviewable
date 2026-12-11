@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> say "Branch" on the merge button where a merge lands only the bottom-most pull request of a stack. <!-- client -->
 - <kbd>Fix:</kbd> recognize GitHub rulesets that require conversations to be resolved before merging. <!-- server -->
 
 <sub>2026 - 12</sub>
