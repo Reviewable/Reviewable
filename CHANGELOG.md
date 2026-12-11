@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Fix:</kbd> keep a user deferring in the completion condition when there have been no new discussion posts or role changes on the deferred revision. <!-- server -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>New:</kbd> promote top-level comments matching a repository's rules to discussions of their own. <!-- server 5023 -->
