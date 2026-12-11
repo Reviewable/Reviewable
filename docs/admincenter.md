@@ -443,13 +443,13 @@ promote-comments:
 ```
 
 - `author` is the GitHub username of the comments' author, compared case-insensitively.  A name given with the `[bot]` suffix of GitHub apps only matches that app, while one given without it also matches the app of the same name, so `cursor` matches `cursor[bot]` too.
-- `match` is a pattern of up to 500 characters that the comment's text has to contain.  It's matched against the comment's raw Markdown, so it can match markers that bots hide in HTML.  Matching ignores case, and the pattern can use these wildcards:
+- `match` is a pattern of up to 500 characters that the comment's text has to contain.  It's matched against the comment's raw Markdown, so it can match markers that bots hide in HTML comments.  Matching ignores case, and the pattern can use these wildcards:
   - `*` matches any run of characters, including none, even across lines.
   - `?` matches any single character.
   - `[...]` matches any one of the characters in the brackets.
 
   The pattern doesn't need to match the whole text, so `Reviewed by Cursor` matches a comment with that phrase anywhere in it.
-- `disposition` is the author's disposition in the discussion.  The default, `informing`, lets the discussion resolve without anyone having to act on it, though anyone can escalate it by replying with **Blocking**.  Reviewable sets the disposition when the author's first promoted comment lands in the discussion.  Later comments combined into the same discussion don't reset it, and changing `disposition` doesn't affect discussions that already exist.
+- `disposition` is the author's disposition in the discussion.  The default, `informing`, lets the discussion resolve without anyone having to act on it, though anyone can escalate it by replying with **Blocking**.  Reviewable sets the disposition when the author first joins the discussion, so later comments don't reset it, and changing `disposition` doesn't affect authors who have already joined.
 
   ::: warning
   With `blocking`, resolving the discussion usually requires [dismissing](discussions.md#dismissing-users) the bot, which takes the permission level set in [discussion dismissal authority](#discussion-participant-dismissers) (write permissions by default).
@@ -462,7 +462,7 @@ Only top-level comments are promoted, not the bodies of GitHub reviews.  Reviewa
 
 A promoted comment stays in its discussion even if you later change or remove the rule.  If the comment is edited on GitHub, Reviewable updates it in place.
 
-Reviewable usually splits a top-level comment that quotes Reviewable discussions and posts each reply in the discussion it quotes.  A promoted comment is never split, so the whole comment stays in its own discussion.
+Reviewable usually splits a top-level comment that quotes Reviewable discussions and posts each reply in the discussion it quotes.  A promoted comment is never split, so the whole comment goes into the promoted discussion.
 
 Rules apply to new comments as they're posted.  Existing comments are promoted the next time Reviewable syncs all of the pull request's comments, at the latest when somebody opens its review.
 
