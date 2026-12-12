@@ -87,7 +87,7 @@ The list shows up to 200 repositories, so refine the filter to find the rest.  I
 
 ### Connect all current and future repos {#current-and-future}
 
-The **Automatically connect** row above the repository list holds the toggles that connect repos without flipping each one by hand.  The **all current and future repos** toggle will connect Reviewable to all current _and future_ repos in this organization and automatically create reviews for those repos. Reviewable will not connect any repos that were previously manually toggled off.
+The **Automatically connect** row above the repository list holds the toggles that connect repos without flipping each one by hand.  When turned on by an organization owner, the **all current and future repos** toggle will connect Reviewable to all current _and future_ repos in this organization and automatically create reviews for those repos. Reviewable will not connect any repos that were previously manually toggled off.
 
 ![reviewable automatically connect toggles](images/repositories_2.png){width=450}
 
@@ -431,7 +431,7 @@ With `pr-reference: link`, Reviewable takes the links to pull requests in this r
 
 With `pr-reference: last-ref`, Reviewable takes the last `#N` reference on each line of the list instead, as long as it starts the line or follows a space, and skips lines without one.  Titles before the reference and decorations after it are fine, but each pull request needs a line of its own, and its own reference has to come last on it.
 
-Either way, the block yields a stack only if it lists the current pull request, lists no pull request more than once (though the same pull request linked twice in a row counts once), and lists at least two.  When it doesn't, or a configured end marker is missing, Reviewable still treats the pull request as managed by the tool but shows no stack and leaves the description as is.
+Either way, the block yields a stack only if it lists the current pull request and lists no pull request more than once (though the same pull request linked twice in a row counts once).  A list naming only the current pull request makes a stack of one.  When the block doesn't yield a stack, or a configured end marker is missing, Reviewable still treats the pull request as managed by the tool but shows no stack and leaves the description as is.
 
 ::: tip
 If your stacking tool needs something this setting can't express, please [get in touch](mailto:support@reviewable.io) and we'll see what we can do!
@@ -508,7 +508,7 @@ The `settings.yaml` file allows you to specify one or more completion condition 
 Completion condition files must be stored in `/.reviewable` or a subdirectory.
 :::
 
-`handles-broken-reviews` runs the condition on [broken reviews](#broken-reviews) too, instead of always posting an error status.  It can only be set in a `settings.yaml` file.
+`handles-broken-reviews` runs the condition on [broken reviews](#broken-reviews) too, instead of always posting an error status.  It can only be set in a `settings.yaml` file.  The opt-in applies only to the script chosen in the same settings block, so a repository that picks its own script in a local `settings.yaml` or an override must set `handles-broken-reviews` there as well.
 
 Below is an example `settings.yaml` file that specifies different completion conditions for repositories listed in the [`overrides`](#overrides) object, and runs the condition on broken reviews for `hubkit` only.
 
@@ -799,7 +799,7 @@ error: {
 }
 ```
 
-With this setting on, an override doesn't force a `success` status by itself; it's up to your condition to honor it.
+With this setting on and a custom condition in place, an override doesn't force a `success` status by itself; it's up to your condition to honor it.
 
 Only `completed`, `description` and `shortDescription` in the condition's output are used.  The GitHub status is `success` if `completed` is true, and `error` otherwise.  If you don't return a description, the status will show the error message.  Your condition runs when a review breaks, when a repo admin overrides the error, and whenever the pull request is updated (e.g., new commits are pushed or the target branch changes).  Changing the condition or this setting re-evaluates open reviews, including broken ones, though older inactive reviews with missing or failing mergeability may wait until a later reconciliation.  As with other reviews, whether the status gets posted depends on the [review status setting](#review-status-in-github-pr).  Since nobody may ever visit a broken review, you'll probably want to set it to `always`.
 
