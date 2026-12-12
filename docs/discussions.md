@@ -113,7 +113,7 @@ Editing a reply on GitHub after posting it isn't fully supported.  Reviewable pi
 :::
 
 ::: warning
-Top-level comments sent immediately using the <i class="send icon"/>&nbsp;button do not contain comment links matching them to their corresponding thread, and thus will always post on the main top-level discussion.  This makes it easier for bots to parse these ad-hoc comments.
+When you start a new top-level discussion and send the comment immediately using the <i class="send icon"/>&nbsp;button, it doesn't contain a link to its discussion, so replies to it from GitHub or by email will post on the main top-level discussion.  This makes it easier for bots to parse these ad-hoc comments.
 :::
 
 Reviewable also recognizes a number of case-insensitive shorthands in external comments.  You can reply with the single word **acknowledge** (or **ack**) to simulate clicking the primary button in Reviewable (whatever its label might actually be). You can also update the disposition in your reply by inserting on a separate line, by itself, "Discussing", "Informing", "Working", "Blocking", or "Satisfied".

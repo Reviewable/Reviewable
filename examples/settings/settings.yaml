@@ -69,6 +69,18 @@ stacks:
     # need `merged-notification`, text from the comment the tool posts on a pull request it landed.
     landing: merge
 
+# `promote-comments` moves matching top-level comments, such as bots' reports, out of the main
+# discussion into discussions of their own.
+# https://docs.reviewable.io/repositories.html#promote-comments
+promote-comments:
+  - author: github-actions[bot]
+    # Optional; a pattern the comment has to contain, where `*`, `?` and `[...]` are wildcards.
+    match: '<!-- coverage-report -->'
+    # Valid options include: `informing` (default), `discussing` or `blocking`.
+    disposition: informing
+    # Whether to put all matching comments on a pull request into one discussion (default `true`).
+    combine: true
+
 # `github-status` lets you control various aspects of Reviewable's pull request status on GitHub.
 # https://docs.reviewable.io/repositories.html#review-status-in-github-pr
 github-status:
