@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> record missing reviewer and author profile keys on publish timeout. <!-- client -->
 - <kbd>Fix:</kbd> keep a user deferring in the completion condition when there have been no new discussion posts or role changes on the deferred revision. <!-- server -->
 
 <sub>2026 - 12</sub>
