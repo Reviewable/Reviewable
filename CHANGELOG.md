@@ -1,11 +1,11 @@
 <sub>Upcoming</sub>
 
-- <kbd>Fix:</kbd> retrying a CLI or MCP request restores discussions that went missing after a review reconnected. <!-- client -->
-- <kbd>Adm:</kbd> record missing reviewer and author profile keys on publish timeout. <!-- client -->
 - <kbd>Fix:</kbd> keep a user deferring in the completion condition when there have been no new discussion posts or role changes on the deferred revision. <!-- server -->
 
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> retrying a CLI or MCP request restores discussions that went missing after a review reconnected. <!-- client 7961 -->
+- <kbd>Adm:</kbd> record missing reviewer and author profile keys on publish timeout. <!-- client 7961 -->
 - <kbd>New:</kbd> promote top-level comments matching a repository's rules to discussions of their own. <!-- server 5023 -->
 - <kbd>Fix:</kbd> replies sent on their own to a general discussion now link to it, so GitHub replies quoting them land back in that discussion. <!-- server 5023 -->
 - <kbd>Adm:</kbd> Log worker storage reads and file refaults. <!-- server 5023 -->
