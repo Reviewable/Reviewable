@@ -1,11 +1,11 @@
 <sub>Upcoming</sub>
 
-- <kbd>Fix:</kbd> a discussion no longer stays unread after its latest comment is deleted or moved to another discussion. <!-- server -->
 - <kbd>Fix:</kbd> queue the merge of a pull request in one of GitHub's stacks. <!-- client -->
-- <kbd>Fix:</kbd> keep a user deferring in the completion condition when there have been no new discussion posts or role changes on the deferred revision. <!-- server -->
 
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> a discussion no longer stays unread after its latest comment is deleted or moved to another discussion. <!-- server 5024 -->
+- <kbd>Fix:</kbd> keep a user deferring in the completion condition when there have been no new discussion posts or role changes on the deferred revision. <!-- server 5024 -->
 - <kbd>Fix:</kbd> retrying a CLI or MCP request restores discussions that went missing after a review reconnected. <!-- client 7961 -->
 - <kbd>Adm:</kbd> record missing reviewer and author profile keys on publish timeout. <!-- client 7961 -->
 - <kbd>New:</kbd> promote top-level comments matching a repository's rules to discussions of their own. <!-- server 5023 -->
