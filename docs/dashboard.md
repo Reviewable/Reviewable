@@ -101,6 +101,8 @@ Filter | Meaning
 <code>±by:<i>username</i></code> | PRs authored by given user
 <code>±with:<i>username</i></code> | PRs involving given user (or team)
 
+Use `+by:me` to find PRs you authored and `+with:me` to find PRs you're involved in. To search for a user or team named `me`, quote the name as in `+by:"me"` or `+with:"me"`.
+
 The `open`, `draft`, `queued`, `merged`, and `closed` filters are mutually exclusive. Closed and merged states take precedence over queued or draft status, and queued takes precedence over draft. A PR counts as queued when it has a merge queue entry or the repository's configured merge label.
 
 Your own files contribute to `+red` once you [start self-reviewing](reviews.md#user-roles), including with a draft mark, or the completion condition designates you as a reviewer. Optional self-review never matches `+deferred`; designated author reviews follow the normal deferral behavior.
