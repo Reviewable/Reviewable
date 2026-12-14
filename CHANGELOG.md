@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Upd<i>(saas)</i>:</kbd> collect California sales tax on subscriptions from 2027-01-01, and require a full billing address at checkout. <!-- server -->
 - <kbd>Fix:</kbd> pin a queued merge to the head the review was ready on. <!-- client -->
 - <kbd>Fix:</kbd> show the deletion message for files with an explicit text or syntax highlighting rule. <!-- client -->
 - <kbd>Fix:</kbd> recover reads after permission verdict loss. <!-- client -->
