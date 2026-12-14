@@ -54,10 +54,11 @@ word boundaries and slashes. Use quotes for a contiguous phrase, or `+path:` to 
 For example, enter `+path:src/parser/` and use the header's mark-all button to review that directory. Use `+diffed` to work with the files currently shown in the flow, or `+needs:me -virtual` to find non-virtual files that need your review. Use separate negative terms such as `-group:Tests -group:Docs` to exclude files matching either group name.
 
 Use `+for:me` to find files you're [designated to review](admincenter.md#designated-reviewers),
-including files you've already reviewed.  Use `+designated:me` to find files designated for
-your username, not through a team or `anyone`.  Bare names can match both a username and a short
-team slug in the repository's organization.  In `+for`, a team slug also matches designations for
-its ancestor teams.
+even after you've reviewed them.  For non-authors this includes files with no designated
+reviewers, since those default to `anyone`.  Use `+needs:me` for files that still need your
+review.  Use `+designated:me` for files that name you directly.  Bare names can match both a
+username and a short team slug in the repository's organization.  In `+for`, a team slug also
+matches designations for its ancestor teams.
 
 To match designations in one scope, add the scope after a slash, such as `+for:me/"code owners"`
 for the **code owners** scope.  Everything after the first slash is the scope, which has to match
