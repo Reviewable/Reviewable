@@ -1,17 +1,17 @@
 <sub>Upcoming</sub>
 
-- <kbd>Fix:</kbd> merge right away where GitHub has nothing left to hold the merge for. <!-- client -->
 - <kbd>Fix:</kbd> Prevent a delayed permission check from incorrectly reporting that you lost access to a review. <!-- server -->
 - <kbd>Fix:</kbd> skip team lookups when publishing reviews in personal repositories. <!-- server -->
-- <kbd>Fix:</kbd> hand a merge over to GitHub with a merge style the repository allows. <!-- client -->
-- <kbd>Fix:</kbd> tweak pending auto-merge display. <!-- client -->
 - <kbd>Upd<i>(saas)</i>:</kbd> collect California sales tax on subscriptions from 2027-01-01, and require a full billing address at checkout. <!-- server -->
-- <kbd>Fix:</kbd> pin a queued merge to the head the review was ready on. <!-- client -->
-- <kbd>Fix:</kbd> show the deletion message for files with an explicit text or syntax highlighting rule. <!-- client -->
-- <kbd>Fix:</kbd> recover reads after permission verdict loss. <!-- client -->
 
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> merge right away where GitHub has nothing left to hold the merge for. <!-- client 7963 -->
+- <kbd>Fix:</kbd> hand a merge over to GitHub with a merge style the repository allows. <!-- client 7963 -->
+- <kbd>Fix:</kbd> tweak pending auto-merge display. <!-- client 7963 -->
+- <kbd>Fix:</kbd> pin a queued merge to the head the review was ready on. <!-- client 7963 -->
+- <kbd>Fix:</kbd> show the deletion message for files with an explicit text or syntax highlighting rule. <!-- client 7963 -->
+- <kbd>Fix:</kbd> recover reads after permission verdict loss. <!-- client 7963 -->
 - <kbd>Fix:</kbd> queue the merge of a pull request in one of GitHub's stacks. <!-- client 7962 -->
 - <kbd>Fix:</kbd> a discussion no longer stays unread after its latest comment is deleted or moved to another discussion. <!-- server 5024 -->
 - <kbd>Fix:</kbd> keep a user deferring in the completion condition when there have been no new discussion posts or role changes on the deferred revision. <!-- server 5024 -->
