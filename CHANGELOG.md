@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> show the deletion message for files with an explicit text or syntax highlighting rule. <!-- client -->
 - <kbd>Fix:</kbd> recover reads after permission verdict loss. <!-- client -->
 
 <sub>2026 - 12</sub>
