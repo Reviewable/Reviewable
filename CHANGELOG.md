@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> skip team lookups when publishing reviews in personal repositories. <!-- server -->
 - <kbd>Fix:</kbd> hand a merge over to GitHub with a merge style the repository allows. <!-- client -->
 - <kbd>Upd:</kbd> say a merge GitHub is holding the way a queued one is said. <!-- client -->
 - <kbd>Upd<i>(saas)</i>:</kbd> collect California sales tax on subscriptions from 2027-01-01, and require a full billing address at checkout. <!-- server -->
