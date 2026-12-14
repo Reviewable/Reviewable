@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> merge right away where GitHub has nothing left to hold the merge for. <!-- client -->
 - <kbd>Fix:</kbd> Prevent a delayed permission check from incorrectly reporting that you lost access to a review. <!-- server -->
 - <kbd>Fix:</kbd> skip team lookups when publishing reviews in personal repositories. <!-- server -->
 - <kbd>Fix:</kbd> hand a merge over to GitHub with a merge style the repository allows. <!-- client -->
