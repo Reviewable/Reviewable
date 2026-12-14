@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Fix:</kbd> recover reads after permission verdict loss. <!-- client -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Fix:</kbd> queue the merge of a pull request in one of GitHub's stacks. <!-- client 7962 -->
