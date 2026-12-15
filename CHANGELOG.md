@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Upd:</kbd> reduce Sentry's gzipped bundle size by 85%, from 270 KB to 40 KB. <!-- client -->
 - <kbd>Fix:</kbd> prevent spurious rebase swatches on unchanged files in the file matrix. <!-- client -->
 - <kbd>Fix:</kbd> avoid a permission error when signing out or switching accounts during an access check. <!-- client -->
 
