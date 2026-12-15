@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> keep a review style change queued when an earlier sync fails. <!-- server -->
 - <kbd>Fix:</kbd> a reviewer agent retrying a failed publication no longer posts its comments to GitHub again. <!-- client -->
 - <kbd>Upd:</kbd> reduce Sentry's gzipped bundle size by 85%, from 270 KB to 40 KB. <!-- client -->
 - <kbd>Fix:</kbd> prevent spurious rebase swatches on unchanged files in the file matrix. <!-- client -->
