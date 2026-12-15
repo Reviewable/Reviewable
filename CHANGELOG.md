@@ -1,11 +1,8 @@
-<sub>Upcoming</sub>
-
-- <kbd>Fix:</kbd> Prevent a delayed permission check from incorrectly reporting that you lost access to a review. <!-- server -->
-- <kbd>Fix:</kbd> skip team lookups when publishing reviews in personal repositories. <!-- server -->
-- <kbd>Upd<i>(saas)</i>:</kbd> collect California sales tax on subscriptions from 2027-01-01, and require a full billing address at checkout. <!-- server -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> Prevent a delayed permission check from incorrectly reporting that you lost access to a review. <!-- server 5025 -->
+- <kbd>Fix:</kbd> skip team lookups when publishing reviews in personal repositories. <!-- server 5025 -->
+- <kbd>Upd<i>(saas)</i>:</kbd> collect California sales tax on subscriptions from 2027-01-01, and require a full billing address at checkout. <!-- server 5025 -->
 - <kbd>Fix:</kbd> merge right away where GitHub has nothing left to hold the merge for. <!-- client 7963 -->
 - <kbd>Fix:</kbd> hand a merge over to GitHub with a merge style the repository allows. <!-- client 7963 -->
 - <kbd>Fix:</kbd> tweak pending auto-merge display. <!-- client 7963 -->
