@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> prevent spurious rebase swatches on unchanged files in the file matrix. <!-- client -->
 - <kbd>Fix:</kbd> avoid a permission error when signing out or switching accounts during an access check. <!-- client -->
 
 <sub>2026 - 12</sub>
