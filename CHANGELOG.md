@@ -1,9 +1,6 @@
-<sub>Upcoming</sub>
-
-- <kbd>Fix:</kbd> keep a review style change queued when an earlier sync fails. <!-- server -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> keep a review style change queued when an earlier sync fails. <!-- server 5026 -->
 - <kbd>Fix:</kbd> leaving a review while a merge is in progress no longer causes Reviewable to report a successful merge as failed. <!-- client 7964 -->
 - <kbd>Fix:</kbd> a reviewer agent retrying a failed publication no longer posts its comments to GitHub again. <!-- client 7964 -->
 - <kbd>Upd:</kbd> reduce Sentry's gzipped bundle size by 85%, from 270 KB to 40 KB. <!-- client 7964 -->
