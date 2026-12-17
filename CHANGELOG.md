@@ -1,14 +1,14 @@
 <sub>Upcoming</sub>
 
-- <kbd>Fix:</kbd> leaving a review while a merge is in progress no longer causes Reviewable to report a successful merge as failed. <!-- client -->
 - <kbd>Fix:</kbd> keep a review style change queued when an earlier sync fails. <!-- server -->
-- <kbd>Fix:</kbd> a reviewer agent retrying a failed publication no longer posts its comments to GitHub again. <!-- client -->
-- <kbd>Upd:</kbd> reduce Sentry's gzipped bundle size by 85%, from 270 KB to 40 KB. <!-- client -->
-- <kbd>Fix:</kbd> prevent spurious rebase swatches on unchanged files in the file matrix. <!-- client -->
-- <kbd>Fix:</kbd> avoid a permission error when signing out or switching accounts during an access check. <!-- client -->
 
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> leaving a review while a merge is in progress no longer causes Reviewable to report a successful merge as failed. <!-- client 7964 -->
+- <kbd>Fix:</kbd> a reviewer agent retrying a failed publication no longer posts its comments to GitHub again. <!-- client 7964 -->
+- <kbd>Upd:</kbd> reduce Sentry's gzipped bundle size by 85%, from 270 KB to 40 KB. <!-- client 7964 -->
+- <kbd>Fix:</kbd> prevent spurious rebase swatches on unchanged files in the file matrix. <!-- client 7964 -->
+- <kbd>Fix:</kbd> avoid a permission error when signing out or switching accounts during an access check. <!-- client 7964 -->
 - <kbd>Fix:</kbd> Prevent a delayed permission check from incorrectly reporting that you lost access to a review. <!-- server 5025 -->
 - <kbd>Fix:</kbd> skip team lookups when publishing reviews in personal repositories. <!-- server 5025 -->
 - <kbd>Upd<i>(saas)</i>:</kbd> collect California sales tax on subscriptions from 2027-01-01, and require a full billing address at checkout. <!-- server 5025 -->
