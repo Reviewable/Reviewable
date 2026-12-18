@@ -3,7 +3,7 @@
 - <kbd>Fix:</kbd> keep a review style change queued when an earlier sync fails. <!-- server 5026 -->
 - <kbd>Fix:</kbd> leaving a review while a merge is in progress no longer causes Reviewable to report a successful merge as failed. <!-- client 7964 -->
 - <kbd>Fix:</kbd> a reviewer agent retrying a failed publication no longer posts its comments to GitHub again. <!-- client 7964 -->
-- <kbd>Upd:</kbd> reduce Sentry's gzipped bundle size by 85%, from 270 KB to 40 KB. <!-- client 7964 -->
+- <kbd>Adm:</kbd> reduce Sentry's gzipped bundle size by 85%, from 270 KB to 40 KB. <!-- client 7964 -->
 - <kbd>Fix:</kbd> prevent spurious rebase swatches on unchanged files in the file matrix. <!-- client 7964 -->
 - <kbd>Fix:</kbd> avoid a permission error when signing out or switching accounts during an access check. <!-- client 7964 -->
 - <kbd>Fix:</kbd> Prevent a delayed permission check from incorrectly reporting that you lost access to a review. <!-- server 5025 -->
