@@ -213,7 +213,12 @@ This sidebar item summarizes the changes you're currently looking at and links t
 
 Some of the sidebar items have counters next to them. <span class="red label">Red</span> counters indicate that you must address the given number of items to advance the review.  <span class="grey label">Grey</span> counters indicate that other participants must address the given number of items, but you're in the clear. Grey counters with a <span class='grey label deferred'>red stripe</span> indicate that you've [deferred](#deferring-a-review) reviewing files or responding to conversations until others have acted, but otherwise work just like the <span class='grey label'>grey</span> ones.
 
-For authors, the file counter is grey and shows shared unreviewed files. A <span class="ui grey file-counter label">red&nbsp;dot<span class="self-review disc"></span></span> indicates files left to self-review. Authors designated as reviewers by the completion condition get normal red review counters instead. You can [hide self-review markers](tips.md#hide-self-review-markers).
+Authors designated as reviewers by the completion condition get a normal review counter for
+that work. Other authors see a grey counter of shared unreviewed files. A
+<span class="ui grey file-counter label">red&nbsp;dot<span class="self-review disc"></span></span>
+can appear on either counter when the author has files left to self-review. It clears when the
+author finishes self-reviewing or all files are sufficiently reviewed. You can
+[hide self-review markers](tips.md#hide-self-review-markers).
 
 ::: tip
 The counters take into account your unsent drafts, so somebody else may see different numbers on the same review.
