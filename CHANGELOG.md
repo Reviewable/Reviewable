@@ -1,13 +1,10 @@
-<sub>Upcoming</sub>
-
-- <kbd>Fix:</kbd> send a review to GitHub only once when GitHub's response to it is lost. <!-- client -->
-- <kbd>Adm:</kbd> stop reporting slow publication writes after they fail. <!-- client -->
-- <kbd>Fix:</kbd> stop showing an auto-merge as active once GitHub has merged the pull request. <!-- client -->
-- <kbd>Fix:</kbd> offer the merge options rather than Cancel beside an active auto-merge in the status bar. <!-- client -->
-- <kbd>Upd:</kbd> dashboard filters `+by:`, `+with:`, and `+needs:` now all accept a username or `me`. <!-- client -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> send a review to GitHub only once when GitHub's response to it is lost. <!-- client 7965 -->
+- <kbd>Adm:</kbd> stop reporting slow publication writes after they fail. <!-- client 7965 -->
+- <kbd>Fix:</kbd> stop showing an auto-merge as active once GitHub has merged the pull request. <!-- client 7965 -->
+- <kbd>Fix:</kbd> offer the merge options rather than Cancel beside an active auto-merge in the status bar. <!-- client 7965 -->
+- <kbd>Upd:</kbd> dashboard filters `+by:`, `+with:`, and `+needs:` now all accept a username or `me`. <!-- client 7965 -->
 - <kbd>Fix:</kbd> keep a review style change queued when an earlier sync fails. <!-- server 5026 -->
 - <kbd>Fix:</kbd> leaving a review while a merge is in progress no longer causes Reviewable to report a successful merge as failed. <!-- client 7964 -->
 - <kbd>Fix:</kbd> a reviewer agent retrying a failed publication no longer posts its comments to GitHub again. <!-- client 7964 -->
