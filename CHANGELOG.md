@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Upd:</kbd> dashboard filters `+by:`, `+with:`, and `+needs:` now all accept a username or `me`. <!-- client -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Fix:</kbd> keep a review style change queued when an earlier sync fails. <!-- server 5026 -->
