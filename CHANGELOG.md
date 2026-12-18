@@ -1,5 +1,7 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> stop showing an auto-merge as active once GitHub has merged the pull request. <!-- client -->
+- <kbd>Fix:</kbd> offer the merge options rather than Cancel beside an active auto-merge in the status bar. <!-- client -->
 - <kbd>Upd:</kbd> dashboard filters `+by:`, `+with:`, and `+needs:` now all accept a username or `me`. <!-- client -->
 
 <sub>2026 - 12</sub>
