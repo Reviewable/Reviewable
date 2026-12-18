@@ -43,6 +43,8 @@ Counters reflect the same information as you'll see on the review page:
 
 ![reviewable review state](images/reviews_5.png){width=350}
 
+Hover over the status checks icon to see how many checks failed, are pending or passed, along with the review's completion status and the description returned by your [completion condition](admincenter.md#descriptionismarkdown).
+
 If a PR is ready for merging, the status checks are successful, and all the counters are zero, then a merge button appears in the state column instead.  This lets you quickly merge completed PRs, but doesn't give access to merge options — open the review page to access those.
 
 Other possible states include **Queued for merge**, **Merged**, **Closed**, and **Archived**, which automatically applies to reviews that have been inactive for some time. Simply open an archived review to unarchive it.
