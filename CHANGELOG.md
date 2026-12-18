@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> send a review to GitHub only once when GitHub's response to it is lost. <!-- client -->
 - <kbd>Adm:</kbd> stop reporting slow publication writes after they fail. <!-- client -->
 - <kbd>Fix:</kbd> stop showing an auto-merge as active once GitHub has merged the pull request. <!-- client -->
 - <kbd>Fix:</kbd> offer the merge options rather than Cancel beside an active auto-merge in the status bar. <!-- client -->
