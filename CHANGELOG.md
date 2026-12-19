@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Upd:</kbd> update highlight.js to 11.13.0. <!-- client -->
 - <kbd>Fix:</kbd> show each file once while it moves between file groups. <!-- client -->
 - <kbd>Upd:</kbd> restore mixed author reviews and add scoped designation filters <!-- client -->
 
