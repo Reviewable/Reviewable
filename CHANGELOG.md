@@ -1,11 +1,8 @@
-<sub>Upcoming</sub>
-
-- <kbd>Upd:</kbd> update highlight.js to 11.13.0. <!-- client -->
-- <kbd>Fix:</kbd> show each file once while it moves between file groups. <!-- client -->
-- <kbd>Upd:</kbd> restore mixed author reviews and add scoped designation filters <!-- client -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Upd:</kbd> update highlight.js to 11.13.0. <!-- client 7966 -->
+- <kbd>Fix:</kbd> show each file once while it moves between file groups. <!-- client 7966 -->
+- <kbd>Upd:</kbd> restore mixed author reviews and add scoped designation filters <!-- client 7966 -->
 - <kbd>Fix:</kbd> send a review to GitHub only once when GitHub's response to it is lost. <!-- client 7965 -->
 - <kbd>Adm:</kbd> stop reporting slow publication writes after they fail. <!-- client 7965 -->
 - <kbd>Fix:</kbd> stop showing an auto-merge as active once GitHub has merged the pull request. <!-- client 7965 -->
