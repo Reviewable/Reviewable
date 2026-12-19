@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Fix:</kbd> keep long file group names from hiding revision columns in the sidebar file matrix. <!-- client -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Upd:</kbd> update highlight.js to 11.13.0. <!-- client 7966 -->
