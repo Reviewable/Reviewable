@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> show each file once while it moves between file groups. <!-- client -->
 - <kbd>Upd:</kbd> restore mixed author reviews and add scoped designation filters <!-- client -->
 
 <sub>2026 - 12</sub>
