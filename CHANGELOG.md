@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> keep private notes and empty drafts from distorting discussion counts, the default review vote, and the auto-merge warning when you publish. <!-- client -->
 - <kbd>Fix:</kbd> keep long file group names from hiding revision columns in the sidebar file matrix. <!-- client -->
 
 <sub>2026 - 12</sub>
