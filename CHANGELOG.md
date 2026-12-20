@@ -1,11 +1,8 @@
-<sub>Upcoming</sub>
-
-- <kbd>Fix:</kbd> preserve the pull request description when previewing a top-level comment. <!-- client -->
-- <kbd>Fix:</kbd> keep private notes and empty drafts from distorting discussion counts, the default review vote, and the auto-merge warning when you publish. <!-- client -->
-- <kbd>Fix:</kbd> keep long file group names from hiding revision columns in the sidebar file matrix. <!-- client -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> preserve the pull request description when previewing a top-level comment. <!-- client 7967 -->
+- <kbd>Fix:</kbd> keep private notes and empty drafts from distorting discussion counts, the default review vote, and the auto-merge warning when you publish. <!-- client 7967 -->
+- <kbd>Fix:</kbd> keep long file group names from hiding revision columns in the sidebar file matrix. <!-- client 7967 -->
 - <kbd>Upd:</kbd> update highlight.js to 11.13.0. <!-- client 7966 -->
 - <kbd>Fix:</kbd> show each file once while it moves between file groups. <!-- client 7966 -->
 - <kbd>Upd:</kbd> restore mixed author reviews and add scoped designation filters <!-- client 7966 -->
