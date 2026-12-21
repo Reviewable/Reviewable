@@ -894,6 +894,11 @@ The contents of this list will be automatically formatted and appended to the `s
 
 You can read a description of the [default pending reviewers logic](reviews.md#waiting-on) and take a look at the [code](https://github.com/Reviewable/Reviewable/blob/master/examples/conditions/pending_reviewers.js) that computes the default value.
 
+#### `pendingTeams`
+An array of objects with a `slug` property, like `[{slug: 'security'}]`, listing the teams whose attention is needed to advance the review.  They're displayed as "waiting on" <i class="icon waiting on"></i>&nbsp; in the UI along with any pending reviewers, and appended to the `shortDescription`.  The teams must belong to the organization that owns the repository, and a qualified slug such as `{slug: 'org/security'}` works too.
+
+This only affects Reviewable, so it won't request a review from the teams on GitHub or notify their members unless you also set [`syncRequestedTeams`](#syncrequestedteams).  Without it, the review won't be added to the dashboards of team members who aren't otherwise involved in the pull request.  The [webhook](#webhook) payload doesn't include pending teams.
+
 #### `lgtms`
 An array of objects with a `username` property listing the users who have LGTM'd (Looks Good To Me) the review, like `[{username: 'pkaminski'}]`.  Users on this list will be treated as review participants and display an LGTM emoji where appropriate.  This lets you override the default semantics that would otherwise be applied on the client (based on comment emojis, equivalent to [this condition example](https://github.com/Reviewable/Reviewable/blob/master/examples/conditions/lgtm.js)) but does _not_ impact review completion.
 
@@ -1060,10 +1065,19 @@ Reviewable intentionally does not publish GitHub approvals when `disableGitHubAp
 #### `syncRequestedReviewers`
 A boolean that, if true, will synchronize GitHub requested reviewers from `pendingReviewers`.  (You should only set it if the repository is connected to Reviewable.)  This affects only GitHub requested reviewers, not Reviewable's own review state or dashboard, but can help surface the pull request and improve integration with other tools.  When set to `true`, the server will automatically update requested reviewers whenever `pendingReviewers` changes (including when the PR is first created) using any repo admin account.  The client will also force enable (`true`) or disable (`false`) the [**Sync requested reviewers**](reviews.md#sync-requested-reviewers) option when publishing via Reviewable.  Users can still manually request and unrequest reviewers, for example, by using [reviewer comment directives](discussions.md#inline-directives).
 
+#### `syncRequestedTeams`
+A boolean that, if true, will synchronize GitHub requested teams from [`pendingTeams`](#pendingteams), just like `syncRequestedReviewers` does for `pendingReviewers`.  (You should only set it if the repository is connected to Reviewable.)  Whenever the condition runs, the server requests a review from any pending teams that don't have an outstanding request, and unrequests the ones that are no longer pending.  Teams that were never pending are left alone, so users can still manually request reviews from other teams.  Requesting a review from a team will usually notify its members, depending on the team's settings on GitHub.
+
+::: danger
+If GitHub is configured to replace a requested team with some of its members then the team will no longer have an outstanding request and Reviewable will request it again, over and over.  Don't set this flag if your teams use GitHub's automatic review assignment, unless your condition stops listing the team as pending once its members have been requested.
+:::
+
 #### `requestedTeams`
+*Deprecated: use [`pendingTeams`](#pendingteams) with [`syncRequestedTeams`](#syncrequestedteams) instead.  This list is ignored if `syncRequestedTeams` is true.*
+
 A list of teams whose review should be requested for this PR.  The elements of the list are in the same format as `review.pullRequest.requestedTeams`, i.e. `{slug: 'team-slug'}`.  A slug qualified with the PR's own organization, such as `{slug: 'org/team-slug'}`, works too.  Reviewable compares the list with the PR's currently requested teams and requests or unrequests the difference on GitHub, so the PR ends up with exactly the teams given here.
 
-Requested teams are separate from `pendingReviewers`: you can't list a team there, and teams don't appear in the "waiting on" part of the review status description.  The [webhook](#webhook) payload lists them in `pullRequest.requestedTeams`, as bare slugs.
+Requested teams don't appear in the "waiting on" part of the review status description unless you also list them in `pendingTeams`.  The [webhook](#webhook) payload lists them in `pullRequest.requestedTeams`, as bare slugs.
 
 ::: danger
 Whenever this output changes the PR's requested teams, the change triggers the completion condition again.  If your condition computes a different list on every run, for example by flip-flopping between two teams or by fighting manual requests made on GitHub, it will loop.  Make sure that the list your condition returns is stable once it has been applied.
