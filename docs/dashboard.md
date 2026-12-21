@@ -83,7 +83,8 @@ Filter | Meaning
 &nbsp;&nbsp;&nbsp; `review` | Incomplete reviews
 &nbsp;&nbsp;&nbsp; `fix` | Reviews with failing checks
 &nbsp;&nbsp;&nbsp; `merge` | Completed and clean reviews
-&nbsp;&nbsp;&nbsp; `me` | Reviews waiting on you
+&nbsp;&nbsp;&nbsp; `me` | Reviews waiting on you or one of your teams
+&nbsp;&nbsp;&nbsp; <i>username</i> | Reviews waiting on the specified user
 &nbsp;&nbsp;&nbsp; `author` | Reviews waiting on author
 &nbsp;&nbsp;&nbsp; `reviewer` | Reviews waiting on a reviewer
 `±am:` | &nbsp;
@@ -100,6 +101,10 @@ Filter | Meaning
 `±watched` | PRs from repos you're watching
 <code>±by:<i>username</i></code> | PRs authored by given user
 <code>±with:<i>username</i></code> | PRs involving given user (or team)
+
+The `by:`, `with:`, and `needs:` filters all accept a username or `me`. Use `+by:me` to find PRs you authored, `+with:me` for PRs you're involved in, and `+needs:me` for reviews waiting on you or one of your teams. For example, `+by:me +needs:alice` finds your PRs that are waiting on Alice.
+
+Quote a name that has a special meaning in a filter. For example, `+needs:"author"` matches reviews waiting on a user named `author`. Use `+by:"me"`, `+with:"me"`, or `+needs:"me"` to match the literal name `me`.
 
 The `open`, `draft`, `queued`, `merged`, and `closed` filters are mutually exclusive. Closed and merged states take precedence over queued or draft status, and queued takes precedence over draft. A PR counts as queued when it has a merge queue entry or the repository's configured merge label.
 
