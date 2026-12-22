@@ -1,3 +1,8 @@
+<sub>Upcoming</sub>
+
+- <kbd>Upd:</kbd> show the completion condition's description, and how many checks failed, are pending or passed, when hovering over the checks icon on the dashboard. <!-- client -->
+- <kbd>Upd:</kbd> leave space for the pointing hand on the dashboard, so that reviews not waiting on anybody are easy to spot. <!-- client -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Fix:</kbd> preserve the pull request description when previewing a top-level comment. <!-- client 7967 -->
