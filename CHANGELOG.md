@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> keep the Next button in the status bar while GitHub holds a merge and the review isn't done. <!-- client -->
 - <kbd>Upd:</kbd> show the completion condition's description, and how many checks failed, are pending or passed, when hovering over the checks icon on the dashboard. <!-- client -->
 - <kbd>Upd:</kbd> leave space for the pointing hand on the dashboard, so that reviews not waiting on anybody are easy to spot. <!-- client -->
 
