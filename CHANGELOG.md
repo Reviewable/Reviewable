@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> skip archive status warnings when GitHub reports the target commit missing. <!-- server -->
 - <kbd>Upd:</kbd> show teams listed in the completion condition's new `pendingTeams` output as waited on, in the dashboard and on the review page. <!-- client -->
 - <kbd>Fix:</kbd> keep the Next button in the status bar while GitHub holds a merge and the review isn't done. <!-- client -->
 - <kbd>Upd:</kbd> show the completion condition's description, and how many checks failed, are pending or passed, when hovering over the checks icon on the dashboard. <!-- client -->
