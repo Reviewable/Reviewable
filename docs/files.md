@@ -330,6 +330,8 @@ Any special messages will appear immediately underneath the header.  These inclu
 
 ![reviewable file diff rename message](images/filediffrename_1.png){width=560}
 
+Reviewable matches a renamed file by its contents, so it may miss a rename if the same revision also changes the file a lot.  It also only matches files over 1 MiB or binary files if their contents didn't change, and in a revision that adds and removes many similar files it may leave some of them unmatched.  To make sure a big rename is recognized, rename the files in a commit of their own, push it and have its revision snapshotted, for example by marking a file as reviewed, and only then push further changes.
+
 ### File diff
 
 In the file diff panel, you’ll see the differences between the two revisions of the file set as the diff bounds. Removed lines are highlighted in red, and added lines in green.  You can [adjust the contrast](accountsettings.md#adjust-contrast) as well as [replace line colors](accountsettings.md#accessibility) in the account settings panel.
