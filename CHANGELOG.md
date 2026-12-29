@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Upd:</kbd> make resizing the sidebar smoother in large reviews. <!-- client -->
 - <kbd>Adm:</kbd> skip archive status warnings when GitHub reports the target commit missing. <!-- server -->
 - <kbd>Upd:</kbd> show teams listed in the completion condition's new `pendingTeams` output as waited on, in the dashboard and on the review page. <!-- client -->
 - <kbd>Fix:</kbd> keep the Next button in the status bar while GitHub holds a merge and the review isn't done. <!-- client -->
