@@ -1,3 +1,7 @@
+<sub>Upcoming</sub>
+
+- <kbd>Upd:</kbd> show Next in the status bar instead of the merge button while there's still somewhere to go, unless you're the author and the merge is ready. <!-- client -->
+
 <sub>2026 - 12</sub>
 
 - <kbd>Fix:</kbd> review status webhooks now omit GitHub organizations and bots from “New comments for” and Reviewable recognizes `gemini-code-assist` as a bot. <!-- server 5029 -->
