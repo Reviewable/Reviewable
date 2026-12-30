@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> show how many owners and repositories have incomplete connection indexes in the cron summary. <!-- server -->
 - <kbd>Fix:</kbd> prevent a late error from replacing the result of a review sync. <!-- server -->
 - <kbd>Adm:</kbd> make fewer GitHub API requests when syncing reviews, especially those with many comments posted directly on GitHub. <!-- server -->
 - <kbd>Fix:</kbd> retry temporary failures when rendering Markdown during review sync. <!-- server -->
