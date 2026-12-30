@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> avoid stale status warnings when a pull request closes. <!-- server -->
 - <kbd>Upd:</kbd> show Next in the status bar instead of the merge button while there's still somewhere to go, unless you're the author and the merge is ready. <!-- client -->
 
 <sub>2026 - 12</sub>
