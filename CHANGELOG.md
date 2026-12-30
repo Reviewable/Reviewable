@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> prevent a late error from replacing the result of a review sync. <!-- server -->
 - <kbd>Adm:</kbd> make fewer GitHub API requests when syncing reviews, especially those with many comments posted directly on GitHub. <!-- server -->
 - <kbd>Fix:</kbd> retry temporary failures when rendering Markdown during review sync. <!-- server -->
 - <kbd>Upd:</kbd> count teams whose review was requested on GitHub among those waited on in the review sidebar. <!-- client -->
