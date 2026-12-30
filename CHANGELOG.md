@@ -1,5 +1,7 @@
 <sub>Upcoming</sub>
 
+- <kbd>Adm:</kbd> make fewer GitHub API requests when syncing reviews, especially those with many comments posted directly on GitHub. <!-- server -->
+- <kbd>Fix:</kbd> retry temporary failures when rendering Markdown during review sync. <!-- server -->
 - <kbd>Upd:</kbd> count teams whose review was requested on GitHub among those waited on in the review sidebar. <!-- client -->
 - <kbd>Upd:</kbd> load guide content when a guide opens. <!-- client -->
 - <kbd>Upd:</kbd> make resizing the sidebar smoother in large reviews. <!-- client -->
