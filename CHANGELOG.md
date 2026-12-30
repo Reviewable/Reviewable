@@ -1,22 +1,22 @@
 <sub>Upcoming</sub>
 
-- <kbd>Fix:</kbd> keep agent sessions refreshing after a temporary browser storage timeout. <!-- client -->
 - <kbd>Fix:</kbd> review status webhooks now omit GitHub organizations and bots from “New comments for” and Reviewable recognizes `gemini-code-assist` as a bot. <!-- server -->
 - <kbd>Adm:</kbd> show how many owners and repositories have incomplete connection indexes in the cron summary. <!-- server -->
 - <kbd>Fix:</kbd> prevent a late error from replacing the result of a review sync. <!-- server -->
 - <kbd>Adm:</kbd> make fewer GitHub API requests when syncing reviews, especially those with many comments posted directly on GitHub. <!-- server -->
 - <kbd>Fix:</kbd> retry temporary failures when rendering Markdown during review sync. <!-- server -->
-- <kbd>Upd:</kbd> count teams whose review was requested on GitHub among those waited on in the review sidebar. <!-- client -->
-- <kbd>Upd:</kbd> load guide content when a guide opens. <!-- client -->
-- <kbd>Upd:</kbd> make resizing the sidebar smoother in large reviews. <!-- client -->
 - <kbd>Adm:</kbd> skip archive status warnings when GitHub reports the target commit missing. <!-- server -->
-- <kbd>Upd:</kbd> show teams listed in the completion condition's new `pendingTeams` output as waited on, in the dashboard and on the review page. <!-- client -->
-- <kbd>Fix:</kbd> keep the Next button in the status bar while GitHub holds a merge and the review isn't done. <!-- client -->
-- <kbd>Upd:</kbd> show the completion condition's description, and how many checks failed, are pending or passed, when hovering over the checks icon on the dashboard. <!-- client -->
-- <kbd>Upd:</kbd> leave space for the pointing hand on the dashboard, so that reviews not waiting on anybody are easy to spot. <!-- client -->
 
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> keep agent sessions refreshing after a temporary browser storage timeout. <!-- client 7968 -->
+- <kbd>Upd:</kbd> count teams whose review was requested on GitHub among those waited on in the review sidebar. <!-- client 7968 -->
+- <kbd>Upd:</kbd> load guide content when a guide opens. <!-- client 7968 -->
+- <kbd>Upd:</kbd> make resizing the sidebar smoother in large reviews. <!-- client 7968 -->
+- <kbd>Upd:</kbd> show teams listed in the completion condition's new `pendingTeams` output as waited on, in the dashboard and on the review page. <!-- client 7968 -->
+- <kbd>Fix:</kbd> keep the Next button in the status bar while GitHub holds a merge and the review isn't done. <!-- client 7968 -->
+- <kbd>Upd:</kbd> show the completion condition's description, and how many checks failed, are pending or passed, when hovering over the checks icon on the dashboard. <!-- client 7968 -->
+- <kbd>Upd:</kbd> leave space for the pointing hand on the dashboard, so that reviews not waiting on anybody are easy to spot. <!-- client 7968 -->
 - <kbd>Fix:</kbd> preserve the pull request description when previewing a top-level comment. <!-- client 7967 -->
 - <kbd>Fix:</kbd> keep private notes and empty drafts from distorting discussion counts, the default review vote, and the auto-merge warning when you publish. <!-- client 7967 -->
 - <kbd>Fix:</kbd> keep long file group names from hiding revision columns in the sidebar file matrix. <!-- client 7967 -->
