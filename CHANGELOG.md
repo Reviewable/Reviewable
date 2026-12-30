@@ -2,10 +2,10 @@
 
 - <kbd>Adm:</kbd> Acknowledge GitHub webhooks early and batch status updates. <!-- server -->
 - <kbd>Adm:</kbd> avoid stale status warnings when a pull request closes. <!-- server -->
-- <kbd>Upd:</kbd> show Next in the status bar instead of the merge button while there's still somewhere to go, unless you're the author and the merge is ready. <!-- client -->
 
 <sub>2026 - 12</sub>
 
+- <kbd>Upd:</kbd> show Next in the status bar instead of the merge button while there's still somewhere to go, unless you're the author and the merge is ready. <!-- client 7969 -->
 - <kbd>Fix:</kbd> review status webhooks now omit GitHub organizations and bots from “New comments for” and Reviewable recognizes `gemini-code-assist` as a bot. <!-- server 5029 -->
 - <kbd>Adm:</kbd> show how many owners and repositories have incomplete connection indexes in the cron summary. <!-- server 5029 -->
 - <kbd>Fix:</kbd> prevent a late error from replacing the result of a review sync. <!-- server 5029 -->
