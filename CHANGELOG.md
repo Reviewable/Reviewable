@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Upd:</kbd> count teams whose review was requested on GitHub among those waited on in the review sidebar. <!-- client -->
 - <kbd>Upd:</kbd> load guide content when a guide opens. <!-- client -->
 - <kbd>Upd:</kbd> make resizing the sidebar smoother in large reviews. <!-- client -->
 - <kbd>Adm:</kbd> skip archive status warnings when GitHub reports the target commit missing. <!-- server -->
