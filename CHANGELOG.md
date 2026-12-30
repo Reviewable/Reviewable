@@ -1,5 +1,6 @@
 <sub>Upcoming</sub>
 
+- <kbd>Fix:</kbd> keep agent sessions refreshing after a temporary browser storage timeout. <!-- client -->
 - <kbd>Fix:</kbd> review status webhooks now omit GitHub organizations and bots from “New comments for” and Reviewable recognizes `gemini-code-assist` as a bot. <!-- server -->
 - <kbd>Adm:</kbd> show how many owners and repositories have incomplete connection indexes in the cron summary. <!-- server -->
 - <kbd>Fix:</kbd> prevent a late error from replacing the result of a review sync. <!-- server -->
