@@ -261,6 +261,23 @@ If you have a draft in the discussion (for example, a pending reply), the draftâ
 The main Review discussion <i class="main discussion icon"/> has no dispositions and is always considered resolved. Other top-level discussions created with the **Start a new discussion** button behave normally.
 :::
 
+### Resolving GitHub conversations {#github-conversations}
+
+When a discussion started as an inline comment on GitHub, Reviewable keeps the conversation there in line with it: the conversation gets resolved when the discussion is resolved, and unresolved when the discussion is reopened.  This way you can satisfy GitHub's "require conversation resolution before merging" branch protection rule without leaving Reviewable.
+
+If you have push access to the repository or authored the pull request, this happens as soon as you publish.  Otherwise, if the repository is connected, Reviewable does it for you shortly after, using the account of a repository admin or the one designated to post status updates.
+
+The discussion in Reviewable always has the last word.  If you resolve or unresolve a conversation on GitHub and its discussion doesn't agree, Reviewable will change the conversation back the next time it fully syncs the pull request, so resolve or reopen the discussion in Reviewable instead.
+
+Conversations that a bot takes part in also work the other way around.  The bot becomes **<i class="satisfied disposition icon"/>&nbsp;Satisfied** when the conversation is resolved on GitHub, and **<i class="discussing disposition icon"/>&nbsp;Discussing** when it's unresolved, unless somebody dismissed the bot from the discussion since its last comment.  Since a satisfied bot keeps a discussion resolved, you'll need to switch to **<i class="blocking disposition icon"/>&nbsp;Blocking** or **<i class="working disposition icon"/>&nbsp;Working** to reopen it from Reviewable.
+
+::: warning
+Some conversations stay as they are until a later visit to the review:
+
+- If the repository isn't connected, a conversation whose discussion was resolved by replying on GitHub or via email, or by somebody who neither has push access nor authored the pull request, waits until someone with permission visits.
+- If the repository is connected, a conversation whose discussion was resolved by replying on GitHub or via email waits only if nobody has visited the review since the conversation was started.
+:::
+
 ### Resolution workflows
 
 By default, a comment that creates a new discussion will set your disposition to **<i class="blocking disposition icon"/>&nbsp;Blocking** if you're a reviewer, or to **<i class="discussing disposition icon"/>&nbsp;Discussing** if you're the pull request's author. Your first reply to an existing discussion will set your disposition to **<i class="discussing disposition icon"/>&nbsp;Discussing** if you're not already an active participant.
