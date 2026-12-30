@@ -8,7 +8,7 @@ Repositories are grouped by owner via the **Organization** dropdown near the top
 
 ## Security concerns
 
-Reviewable will never store your source code on its servers. Each session will fetch the code directly from GitHub into the browser over a secure HTTPS connection. For transparency, here’s a non-exhaustive list of the kinds of data stored on Reviewable's servers:
+Reviewable will never store your source code on its servers. Each session will fetch the code directly from GitHub into the browser over a secure HTTPS connection. The servers also read some files from GitHub while processing pull requests, but only hold them in memory. These include settings files and the file versions needed to match renamed files and detect base-only changes. For transparency, here’s a non-exhaustive list of the kinds of data stored on Reviewable's servers:
 
 * Comments, including drafts.
 * Pull request metadata, such as filenames, and commit and file SHAs.
@@ -816,7 +816,7 @@ When executing the condition prior to publishing a review, this list won’t inc
 
 #### `files[].revisions`
 
-The `files[].revisions` property requires a bit of additional explanation.  First, renamed file matching and base change detection is performed only in clients, so the condition will get incomplete input data until a user with appropriate permissions visits the review.
+The `files[].revisions` property requires a bit of additional explanation.  First, renamed file matching and base change detection run on Reviewable's servers after each update to a pull request in a connected repository, and when its review is opened.  Until they're done, and where they can't be done, the condition will get incomplete input data: renamed files stay unmatched and `baseChangesOnly` may be missing.  This applies to repositories that aren't connected, and to base change detection for files over 512 KiB.
 
 Second, the `baseChangesOnly` flag is computed relative to its revision's *prior revision*, which is not necessarily the immediately preceding one.  This becomes important when rebasing multiple commits while using the "review each commit separately" [review style](files.md#review-style), as Reviewable tries to match each "new" commit to the corresponding commit it replaced.  We don't expose the logic in the data structure above, but our algorithm is robust and biased towards needing strong evidence for a match. As a result, false positive `baseChangesOnly` flags should be extremely rare.
 
