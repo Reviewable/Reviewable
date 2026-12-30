@@ -1,14 +1,11 @@
-<sub>Upcoming</sub>
-
-- <kbd>Fix:</kbd> review status webhooks now omit GitHub organizations and bots from “New comments for” and Reviewable recognizes `gemini-code-assist` as a bot. <!-- server -->
-- <kbd>Adm:</kbd> show how many owners and repositories have incomplete connection indexes in the cron summary. <!-- server -->
-- <kbd>Fix:</kbd> prevent a late error from replacing the result of a review sync. <!-- server -->
-- <kbd>Adm:</kbd> make fewer GitHub API requests when syncing reviews, especially those with many comments posted directly on GitHub. <!-- server -->
-- <kbd>Fix:</kbd> retry temporary failures when rendering Markdown during review sync. <!-- server -->
-- <kbd>Adm:</kbd> skip archive status warnings when GitHub reports the target commit missing. <!-- server -->
-
 <sub>2026 - 12</sub>
 
+- <kbd>Fix:</kbd> review status webhooks now omit GitHub organizations and bots from “New comments for” and Reviewable recognizes `gemini-code-assist` as a bot. <!-- server 5029 -->
+- <kbd>Adm:</kbd> show how many owners and repositories have incomplete connection indexes in the cron summary. <!-- server 5029 -->
+- <kbd>Fix:</kbd> prevent a late error from replacing the result of a review sync. <!-- server 5029 -->
+- <kbd>Adm:</kbd> make fewer GitHub API requests when syncing reviews, especially those with many comments posted directly on GitHub. <!-- server 5029 -->
+- <kbd>Fix:</kbd> retry temporary failures when rendering Markdown during review sync. <!-- server 5029 -->
+- <kbd>Adm:</kbd> skip archive status warnings when GitHub reports the target commit missing. <!-- server 5029 -->
 - <kbd>Fix:</kbd> keep agent sessions refreshing after a temporary browser storage timeout. <!-- client 7968 -->
 - <kbd>Fix:</kbd> count teams whose review was requested on GitHub among those waited on in the review sidebar. <!-- client 7968 -->
 - <kbd>Adm:</kbd> load contextual help content only when a guide opens. <!-- client 7968 -->
