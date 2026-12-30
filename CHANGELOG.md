@@ -10,9 +10,9 @@
 <sub>2026 - 12</sub>
 
 - <kbd>Fix:</kbd> keep agent sessions refreshing after a temporary browser storage timeout. <!-- client 7968 -->
-- <kbd>Upd:</kbd> count teams whose review was requested on GitHub among those waited on in the review sidebar. <!-- client 7968 -->
-- <kbd>Upd:</kbd> load guide content when a guide opens. <!-- client 7968 -->
-- <kbd>Upd:</kbd> make resizing the sidebar smoother in large reviews. <!-- client 7968 -->
+- <kbd>Fix:</kbd> count teams whose review was requested on GitHub among those waited on in the review sidebar. <!-- client 7968 -->
+- <kbd>Adm:</kbd> load contextual help content only when a guide opens. <!-- client 7968 -->
+- <kbd>Fix:</kbd> make resizing the sidebar smoother in large reviews. <!-- client 7968 -->
 - <kbd>Upd:</kbd> show teams listed in the completion condition's new `pendingTeams` output as waited on, in the dashboard and on the review page. <!-- client 7968 -->
 - <kbd>Fix:</kbd> keep the Next button in the status bar while GitHub holds a merge and the review isn't done. <!-- client 7968 -->
 - <kbd>Upd:</kbd> show the completion condition's description, and how many checks failed, are pending or passed, when hovering over the checks icon on the dashboard. <!-- client 7968 -->
